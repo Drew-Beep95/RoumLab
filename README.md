@@ -1,4 +1,4 @@
-# ProjectGILA
+# RoumLab
 
 Alat kajian pasaran AI untuk SME Malaysia. Nama produk ialah RoumLab (dipilih 2026-12-23, semakan cap dagang belum dibuat); "Marketing Tools" ialah nama kerja projek. Satu calon nama (Mark.mart) disebut sekali dan belum disemak (log dokumen 15).
 
