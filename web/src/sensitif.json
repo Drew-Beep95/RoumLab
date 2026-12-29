@@ -1,0 +1,42 @@
+[
+ {
+  "jenis": "emel",
+  "corak": "()[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}",
+  "ruang": "[emel]"
+ },
+ {
+  "jenis": "kad",
+  "corak": "()(?<![\\d.,])(?:[2-6]\\d{3}([ \\-]?)\\d{4}\\2\\d{4}\\2\\d{4}|3[47]\\d{2}[ \\-]?\\d{6}[ \\-]?\\d{5})(?!\\d)",
+  "ruang": "[nombor kad]"
+ },
+ {
+  "jenis": "akaun",
+  "corak": "(\\b(?:akaun|account|acct|acc|(?:maybank|cimb|bsn|rhb|public bank|hong leong|ambank|bank islam|bank rakyat|bank muamalat|affin|alliance|agrobank))\\b(?:(?!\\brm)[^\\d\\n]){0,30})(?=(?:[ \\-]?\\d){9})(?:\\d{9,17}|\\d{2,5}(?:[ \\-]\\d{2,7}){2,4})(?!\\d)",
+  "ruang": "[nombor akaun]"
+ },
+ {
+  "jenis": "ic",
+  "corak": "()\\b\\d{6}[\\s\\-]?\\d{2}[\\s\\-]?\\d{4}\\b",
+  "ruang": "[nombor IC]"
+ },
+ {
+  "jenis": "telefon",
+  "corak": "()(?<!\\d)(?<!\\d[.,])\\(?(?:(?:\\+\\s?60[\\s.\\-()]{0,2}|60|0)1\\d(?:[\\s.\\-()]{0,2}\\d){7,8}|(?:\\+\\s?60[\\s.\\-()]{0,2}|0)[3-9](?:[\\s.\\-()]{0,2}\\d){7,8})(?!\\d)",
+  "ruang": "[nombor telefon]"
+ },
+ {
+  "jenis": "akaun",
+  "corak": "()(?<![\\d.,])(?=(?:[ \\-]?\\d){9})(?:\\d{9,17}|\\d{2,5}(?:[ \\-]\\d{2,7}){2,4})(?!\\d)(?=\\s*[,(]?\\s*(?:maybank|cimb|bsn|rhb|public bank|hong leong|ambank|bank islam|bank rakyat|bank muamalat|affin|alliance|agrobank)\\b)",
+  "ruang": "[nombor akaun]"
+ },
+ {
+  "jenis": "alamat",
+  "corak": "()\\b(?:no|nombor|lot|unit|blok|block)\\b\\.?\\s*:?\\s*[a-z]{0,2}\\-?\\d{1,4}[a-z]?(?:[\\-/]\\d{1,4}[a-z]?){0,3}\\s*,?\\s*(?=(?:jalan|jln|lorong|lrg|persiaran|lebuh|taman|tmn)\\b)",
+  "ruang": "[nombor rumah], "
+ },
+ {
+  "jenis": "alamat",
+  "corak": "(^|\\b(?:di|ke|alamat|rumah)\\s*:?\\s+)\\d{1,4}[a-z]?(?:[\\-/]\\d{1,4}[a-z]?){0,3}\\s*,\\s*(?=(?:jalan|jln|lorong|lrg|persiaran|lebuh|taman|tmn)\\b)",
+  "ruang": "[nombor rumah], "
+ }
+]

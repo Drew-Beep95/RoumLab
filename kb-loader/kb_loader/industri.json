@@ -1,0 +1,354 @@
+{
+ "perihal": "Daftar industri tunggal. `industri` ialah 12 bahagian KB (kunci enjin, nama BM dan English, nama folder kb-data, fail dokumen 10, alias carian, dan nama lama yang masih dikenali). `kumpulan` ialah 10 industri yang dipaparkan kepada pengguna dan bilik kerja (Faz 2026-12-27); `ahli` menunjuk ke bahagian KB. Bahagian KB yang bukan ahli mana-mana kumpulan ialah cara jual, bukan industri. Tambah industri baharu di sini sahaja.",
+ "kumpulan": [
+  {
+   "kunci": "fnb",
+   "nama_bm": "Makanan dan minuman",
+   "nama_en": "Food and Beverage",
+   "ahli": [
+    "fnb",
+    "snack"
+   ]
+  },
+  {
+   "kunci": "fashion",
+   "nama_bm": "Fesyen",
+   "nama_en": "Fashion",
+   "ahli": [
+    "fashion"
+   ]
+  },
+  {
+   "kunci": "beauty",
+   "nama_bm": "Kecantikan",
+   "nama_en": "Beauty",
+   "ahli": [
+    "beauty",
+    "fragrance"
+   ]
+  },
+  {
+   "kunci": "home",
+   "nama_bm": "Barangan rumah",
+   "nama_en": "Home Products",
+   "ahli": [
+    "home"
+   ]
+  },
+  {
+   "kunci": "craft",
+   "nama_bm": "Kraf",
+   "nama_en": "Crafts",
+   "ahli": [
+    "craft"
+   ]
+  },
+  {
+   "kunci": "services",
+   "nama_bm": "Perkhidmatan",
+   "nama_en": "Services",
+   "ahli": [
+    "services"
+   ]
+  },
+  {
+   "kunci": "education",
+   "nama_bm": "Pendidikan",
+   "nama_en": "Education",
+   "ahli": [
+    "education"
+   ]
+  },
+  {
+   "kunci": "construction",
+   "nama_bm": "Pembinaan dan seni bina",
+   "nama_en": "Construction and Architecture",
+   "ahli": [
+    "construction"
+   ]
+  },
+  {
+   "kunci": "manufacturing",
+   "nama_bm": "Perkilangan",
+   "nama_en": "Manufacturing",
+   "ahli": [
+    "manufacturing"
+   ]
+  },
+  {
+   "kunci": "technology",
+   "nama_bm": "Teknologi dan digital",
+   "nama_en": "Technology and Digital",
+   "ahli": []
+  }
+ ],
+ "industri": [
+  {
+   "no": 1,
+   "kunci": "fnb",
+   "nama_bm": "Makanan dan minuman",
+   "nama_en": "Food and Beverage",
+   "folder_data": "fnb",
+   "fail_dokumen": "10-01-fnb.md",
+   "alias": [
+    "f&b",
+    "fnb",
+    "makanan",
+    "minuman",
+    "makan",
+    "restoran",
+    "kafe",
+    "cafe",
+    "kedai makan",
+    "gerai",
+    "nasi lemak",
+    "mee goreng",
+    "nasi goreng",
+    "kedai mee",
+    "kedai nasi",
+    "kopi",
+    "bakeri",
+    "katering",
+    "pasar malam",
+    "bazar",
+    "grabfood",
+    "foodpanda",
+    "shopeefood",
+    "dapur awan",
+    "kedai kopi"
+   ],
+   "nama_lama": [
+    "F&B (Makanan & Minuman)",
+    "F&B (Food and Beverage)"
+   ]
+  },
+  {
+   "no": 2,
+   "kunci": "fashion",
+   "nama_bm": "Fesyen",
+   "nama_en": "Fashion",
+   "folder_data": "fesyen",
+   "fail_dokumen": "10-02-fesyen.md",
+   "alias": [
+    "fesyen",
+    "fashion",
+    "pakaian",
+    "baju",
+    "tudung",
+    "butik",
+    "kain"
+   ],
+   "nama_lama": [
+    "Fesyen & Pakaian",
+    "Fashion and Clothing"
+   ]
+  },
+  {
+   "no": 3,
+   "kunci": "beauty",
+   "nama_bm": "Kecantikan",
+   "nama_en": "Beauty",
+   "folder_data": "kecantikan",
+   "fail_dokumen": "10-03-kecantikan.md",
+   "alias": [
+    "kecantikan",
+    "beauty",
+    "skincare",
+    "penjagaan kulit",
+    "kosmetik",
+    "solek",
+    "salon"
+   ],
+   "nama_lama": [
+    "Kecantikan & Penjagaan Kulit",
+    "Beauty and Skincare"
+   ]
+  },
+  {
+   "no": 4,
+   "kunci": "fragrance",
+   "nama_bm": "Kecantikan: wangian",
+   "nama_en": "Beauty: Fragrance",
+   "folder_data": "wangian",
+   "fail_dokumen": "10-04-wangian.md",
+   "alias": [
+    "wangian",
+    "minyak wangi",
+    "perfume",
+    "fragrance",
+    "attar",
+    "haruman"
+   ],
+   "nama_lama": [
+    "Wangian & Minyak Wangi",
+    "Fragrance and Perfume"
+   ]
+  },
+  {
+   "no": 5,
+   "kunci": "ecommerce",
+   "nama_bm": "Jualan online (cara jual)",
+   "nama_en": "Selling Online (a way to sell)",
+   "folder_data": "ecommerce",
+   "fail_dokumen": "10-05-ecommerce.md",
+   "alias": [
+    "ecommerce",
+    "e-commerce",
+    "dropship",
+    "dropshipping",
+    "kedai online",
+    "jual online",
+    "tiktok shop",
+    "shopee",
+    "lazada"
+   ],
+   "nama_lama": [
+    "E-Commerce & Dropship",
+    "E-Commerce and Dropship"
+   ]
+  },
+  {
+   "no": 6,
+   "kunci": "services",
+   "nama_bm": "Perkhidmatan",
+   "nama_en": "Services",
+   "folder_data": "perkhidmatan",
+   "fail_dokumen": "10-06-perkhidmatan.md",
+   "alias": [
+    "perkhidmatan",
+    "pembersihan",
+    "baik pulih",
+    "cleaning",
+    "servis",
+    "renovasi",
+    "repair"
+   ],
+   "nama_lama": [
+    "Perkhidmatan (Pembersihan, Baik Pulih & Lain-lain)",
+    "Services (Cleaning, Repair and Others)"
+   ]
+  },
+  {
+   "no": 7,
+   "kunci": "education",
+   "nama_bm": "Pendidikan",
+   "nama_en": "Education",
+   "folder_data": "pendidikan",
+   "fail_dokumen": "10-07-pendidikan.md",
+   "alias": [
+    "pendidikan",
+    "tuisyen",
+    "tuition",
+    "kelas",
+    "tadika",
+    "kursus",
+    "tutor"
+   ],
+   "nama_lama": [
+    "Pendidikan & Tuisyen",
+    "Education and Tuition"
+   ]
+  },
+  {
+   "no": 8,
+   "kunci": "snack",
+   "nama_bm": "Makanan dan minuman: snek",
+   "nama_en": "Food and Beverage: Snacks",
+   "folder_data": "makanan-ringan",
+   "fail_dokumen": "10-08-makanan-ringan.md",
+   "alias": [
+    "snack",
+    "makanan ringan",
+    "keropok",
+    "kerepek",
+    "biskut",
+    "coklat"
+   ],
+   "nama_lama": [
+    "Makanan Ringan / Snack",
+    "Snack"
+   ]
+  },
+  {
+   "no": 9,
+   "kunci": "home",
+   "nama_bm": "Barangan rumah",
+   "nama_en": "Home Products",
+   "folder_data": "barangan-rumah",
+   "fail_dokumen": "10-09-barangan-rumah.md",
+   "alias": [
+    "barangan rumah",
+    "perabot",
+    "home products",
+    "perkakas",
+    "hiasan rumah",
+    "dekorasi"
+   ],
+   "nama_lama": [
+    "Barangan Rumah / Home Products"
+   ]
+  },
+  {
+   "no": 10,
+   "kunci": "craft",
+   "nama_bm": "Kraf",
+   "nama_en": "Crafts",
+   "folder_data": "kraf",
+   "fail_dokumen": "10-10-kraf.md",
+   "alias": [
+    "kraf",
+    "kraftangan",
+    "craft",
+    "handicraft",
+    "anyaman",
+    "batik",
+    "buatan tangan"
+   ],
+   "nama_lama": [
+    "Kraf & Kraftangan",
+    "Crafts and Handicrafts"
+   ]
+  },
+  {
+   "no": 11,
+   "kunci": "manufacturing",
+   "nama_bm": "Perkilangan",
+   "nama_en": "Manufacturing",
+   "folder_data": "perkilangan",
+   "fail_dokumen": "10-11-perkilangan.md",
+   "alias": [
+    "perkilangan",
+    "manufacturing",
+    "kilang",
+    "pengeluaran",
+    "pembuatan"
+   ],
+   "nama_lama": [
+    "Perkilangan / Manufacturing"
+   ]
+  },
+  {
+   "no": 12,
+   "kunci": "construction",
+   "nama_bm": "Pembinaan dan seni bina",
+   "nama_en": "Construction and Architecture",
+   "folder_data": "pembinaan",
+   "fail_dokumen": "10-12-pembinaan.md",
+   "alias": [
+    "pembinaan",
+    "construction",
+    "ubah suai",
+    "cidb",
+    "kad hijau",
+    "tukang jubin",
+    "tukang paip",
+    "tukang elektrik",
+    "tukang cat"
+   ],
+   "nama_lama": [
+    "Pembinaan (Kontraktor Ubah Suai Kecil dan Tukang Pakar)",
+    "Construction"
+   ]
+  }
+ ]
+}

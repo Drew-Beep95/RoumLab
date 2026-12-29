@@ -1,0 +1,217 @@
+{
+ "perihal": "Saiz dan cincang fail repo semasa disalin ke Project (claude/<nama fail>). Dikemas kini oleh app/sync_manifest.py --tulis selepas salinan disahkan.",
+ "fail": {
+  "docs/01-ringkasan-dan-keputusan.md": {
+   "bait": 59830,
+   "sha256": "8831866ad2441978118546431374b212a2564cc01e89e43f442eab8af6d0d6eb"
+  },
+  "docs/02-pengguna-dan-skop-fasa1.md": {
+   "bait": 54608,
+   "sha256": "201fcedcda5ed37f539440d91290230b79804943bdfef30ce13794deb1a3ca55"
+  },
+  "docs/03-harga-dan-hasil.md": {
+   "bait": 4646,
+   "sha256": "6666cc899d86bcdcd6aa57c2a838e55d1c7546b336243b6bff42f5293fb21e4c"
+  },
+  "docs/04-undang-undang-dan-privasi.md": {
+   "bait": 40419,
+   "sha256": "c957d76ace222124b2daae904cd6b11e972ee3532491ca2c69adf6ad6805e2a5"
+  },
+  "docs/05-pelan-fasa2-dan-3.md": {
+   "bait": 9446,
+   "sha256": "b0f61ef13487da747ab6aab566cebdda6d3f1daa7a4a75a9a267a3ee46fe86fd"
+  },
+  "docs/06-teknikal-a-seni-bina-data-rag.md": {
+   "bait": 27278,
+   "sha256": "6925085850243f26211ee06b20cc88b2eb328471c7126bd498dfadc3e02e1a90"
+  },
+  "docs/07-teknikal-b-agent-model-prompt.md": {
+   "bait": 59990,
+   "sha256": "49c1e050258dc36ee504508b5272eefac9b695f8ad6f0cfaf0e7c97cfe827a11"
+  },
+  "docs/08-teknikal-c-kuota-akaun-api-keselamatan.md": {
+   "bait": 59904,
+   "sha256": "b782693472e6ca2542a87ca3ea5b252f9145792e3d0239a17f67670e55e825b9"
+  },
+  "docs/09-laporan-kualiti-dan-ujian.md": {
+   "bait": 36358,
+   "sha256": "968614b4ce4866a5a5c0e135851882beddfa36b2b7f1fa9654f3739e6b2bea5b"
+  },
+  "docs/10-kb/10-00-templat-dan-proses.md": {
+   "bait": 28249,
+   "sha256": "8199bddbb60fa2e91a6b281395be7498073ad2eb6a02b3eb405697e475584ab6"
+  },
+  "docs/10-kb/10-01-fnb.md": {
+   "bait": 19374,
+   "sha256": "596c930c2c41c03a6bc300cc2e5d4945d4fa42562ddb8fa1611db2d5d66885a5"
+  },
+  "docs/10-kb/10-02-fesyen.md": {
+   "bait": 16839,
+   "sha256": "703655bf6b6dbd0b4739e86179c968cc5485b544bace1b348d15c474949c09f7"
+  },
+  "docs/10-kb/10-03-kecantikan.md": {
+   "bait": 10795,
+   "sha256": "127e0e6f404d1aec451def57289bf1f31809f5463e952aa60524ad6aacdad937"
+  },
+  "docs/10-kb/10-04-wangian.md": {
+   "bait": 10771,
+   "sha256": "7d925b4c7fa50babcac56e48bc107813e72ee63f5df79e080d84cf10c5bf6b98"
+  },
+  "docs/10-kb/10-05-ecommerce.md": {
+   "bait": 19728,
+   "sha256": "89f13206db4083cef88ab55487b2553a3081d08fedb5ae56c9c037b5f2f2be52"
+  },
+  "docs/10-kb/10-06-perkhidmatan.md": {
+   "bait": 19627,
+   "sha256": "8dbba8e041d5b65993a0a417bab97038abab31a42dadbf12cfc0c21b3167ee64"
+  },
+  "docs/10-kb/10-07-pendidikan.md": {
+   "bait": 18450,
+   "sha256": "922540257336205dd7e66fced95a96391b00fad4a5f0c11fcf0f065d087e960a"
+  },
+  "docs/10-kb/10-08-makanan-ringan.md": {
+   "bait": 17049,
+   "sha256": "79da5fe62ba683d6c74f2f7a4ff81224547f7241cd44263ae0ca2feefdf82b07"
+  },
+  "docs/10-kb/10-09-barangan-rumah.md": {
+   "bait": 18724,
+   "sha256": "176217790edc69d9bb157f59bca8e4259778ce282161f01186a51cd7f4b7a8ce"
+  },
+  "docs/10-kb/10-10-kraf.md": {
+   "bait": 18459,
+   "sha256": "2507afb9b6d3fe9d8e4ab09853538c84cd918e94cfe5738811100b60c5de55b1"
+  },
+  "docs/10-kb/10-11-perkilangan.md": {
+   "bait": 19729,
+   "sha256": "9c6209889b4ccf87b0e8bf725494afee2dca89ff4c36c616c4be0dd0313a60c1"
+  },
+  "docs/10-kb/10-12-pembinaan.md": {
+   "bait": 11175,
+   "sha256": "9419de965df1edd2767a424f051c73cc5a610eb96bf68ad204d44b6a000aab60"
+  },
+  "docs/10-kb/10-13-serantau-dan-rangka-kerja.md": {
+   "bait": 32611,
+   "sha256": "acc78cbbce8758ff4f2b2e0f68664877f1ba6985a5149c36583182f71e5655fc"
+  },
+  "docs/10-pangkalan-pengetahuan.md": {
+   "bait": 3685,
+   "sha256": "84861a5036e42d9542eddc4b155173041128493eedc5e4b9b8ac09fa6ffdaef6"
+  },
+  "docs/11-reka-bentuk-ui-ux.md": {
+   "bait": 28908,
+   "sha256": "39578e1f8b3cd6d939780d6b68133abf7a47e508b53aad173facb786fb5ffed6"
+  },
+  "docs/12-tugas-jabatan-dalaman.md": {
+   "bait": 40327,
+   "sha256": "fe5251c17c7305c1a7ab97e3fa571d6b591abad0b453487f8a86d954c851c256"
+  },
+  "docs/13-visi-misi-nilai.md": {
+   "bait": 10843,
+   "sha256": "af4b1128c1db83b423780af7e723992a022450af89d84b407e6de4eed8e64248"
+  },
+  "docs/14-log-keputusan.md": {
+   "bait": 59754,
+   "sha256": "2059bc164eacb323ff2532e89179e96c2c3471c21bb97429bad81a3c6bceb044"
+  },
+  "docs/15-arkib-log-keputusan.md": {
+   "bait": 34521,
+   "sha256": "7f9b1819353d8243afcaf13e2ce116cdc6c0c3c58aa7e44c9ced3512ef9c0b92"
+  },
+  "docs/16-log-keputusan-halaman-2.md": {
+   "bait": 59648,
+   "sha256": "1d4e9dbb02f016e196af16de2ac700e8060199c9ac4aaa8181e14e7ae774c1d7"
+  },
+  "nota/nota-agent-teams-2026-11-17.md": {
+   "bait": 14092,
+   "sha256": "f05c9d012c6289322c0f43cb043ca1148a65976a85627844ee54901efb476bfc"
+  },
+  "nota/nota-bilik-dalaman-baharu-2026-12-27.md": {
+   "bait": 4338,
+   "sha256": "cb834d366242a89a00c1a76d0fe6a44a0a740b45dcc5ad65d0ab9125debd7383"
+  },
+  "nota/nota-command-room-2026-10-21.md": {
+   "bait": 3513,
+   "sha256": "e94805f8d804d4af2c82923e68fef8c38d025f7793369ae3a7b64db76dbd34ca"
+  },
+  "nota/nota-deploy-ujian-2026-12-25.md": {
+   "bait": 2559,
+   "sha256": "c724ed53dbbeb9b0be08e3ab87c72a6aae922f1e896950fdd79ae4693579bebe"
+  },
+  "nota/nota-firma-penyelidikan-pelbagai-industri-2026-11-17.md": {
+   "bait": 8813,
+   "sha256": "6ac62348e0190b0f9c28186bf1b8e2a49a1c8727867f257214e022eef9963ac6"
+  },
+  "nota/nota-hab-pusat-2026-10-21.md": {
+   "bait": 6475,
+   "sha256": "c08a2628897bdb40b63251ad462ce41356846de5d30e3eb603fbe9d919ceb7c0"
+  },
+  "nota/nota-harga-token-2026-10-20.md": {
+   "bait": 6968,
+   "sha256": "03ab75caaeef839667bb7532064eb6c678e827781f70c0a4772bba24e3d132cd"
+  },
+  "nota/nota-kajian-pesaing-2026-11-10.md": {
+   "bait": 4117,
+   "sha256": "4da84cfa69c6c9a7df00191b1f5243a1a1c252aa6164ba10948ea2bd5d1c21f7"
+  },
+  "nota/nota-mula-binaan-2026-10-22.md": {
+   "bait": 12582,
+   "sha256": "492574f76fb3e81534ba7e24b43d636d54adf1bca13bc8ebe9e41482e6708113"
+  },
+  "nota/nota-penilaian-cadangan-2026-11-12.md": {
+   "bait": 3753,
+   "sha256": "f57f206841511f2614a16caae246351d299ca58e7269b75e169073112157e7d4"
+  },
+  "nota/nota-perbincangan-2026-10-11.md": {
+   "bait": 5477,
+   "sha256": "1c38fc65b1f220fd16bfd813f16d87a59cc2952bbdac59aac56eaae66198206a"
+  },
+  "nota/nota-perpustakaan-kaedah-2026-12-21.md": {
+   "bait": 15694,
+   "sha256": "580e4812e38fad2273fba24f5d8cea337e5ae45260cc5d182887be402e217b07"
+  },
+  "nota/nota-peta-kod-full-stack-2026-10-23.md": {
+   "bait": 4934,
+   "sha256": "c530a276548276eb61b58654d8ed1d4141de71906c4a4504382410a44243ef23"
+  },
+  "nota/nota-psikologi-dan-watak-2026-12-25.md": {
+   "bait": 13463,
+   "sha256": "f9b0b942e28f3b3c920ed65d22e76802af7386749f79eeb03258b5c2cde271fd"
+  },
+  "nota/nota-rancangan-data-2026-12-23.md": {
+   "bait": 5269,
+   "sha256": "d3f4aa871c543e41a0e57c9a643d83e6bf2f471709430661585388cbb1686444"
+  },
+  "nota/nota-rujukan-idea-2026-10-22.md": {
+   "bait": 31299,
+   "sha256": "8781574e329f8daa88da39e50df98397eca7fce8077b63e166ad576dc4a7525f"
+  },
+  "nota/nota-sempadan-gps-2026-12-21.md": {
+   "bait": 5813,
+   "sha256": "2997df645a8b98837abadf11978dc4d00fa4d00d980f9ea84677ded60ab1c402"
+  },
+  "nota/nota-seni-bina-data-2026-12-28.md": {
+   "bait": 4201,
+   "sha256": "f77e98355ed1eb65f6d3021dd138b849ddc31b1219009c5a05317d804096fdbd"
+  },
+  "nota/nota-serah-terima-2026-10-18.md": {
+   "bait": 7469,
+   "sha256": "a3ba8bccb770bfbdd005bd0672409c9b3eed9a79576431ed84eb549b57492adc"
+  },
+  "nota/nota-serah-terima-2026-12-21.md": {
+   "bait": 4203,
+   "sha256": "df3b21b1e203d52df5a839ff8c89db3488092b39d05e5b985ff2c5f617cd32c2"
+  },
+  "nota/nota-serah-terima-developer-2026-11-14.md": {
+   "bait": 6153,
+   "sha256": "c10cdafb2c074d6efde718f3769ff50bc42e63a417f39b33b0188d51fbaf0b17"
+  },
+  "nota/nota-simulasi-3d-2026-12-28.md": {
+   "bait": 2220,
+   "sha256": "743206e9ca8ad87d9bfc2a60996b4a84f86d1546d44faf9e4d6a6929a4eb418e"
+  },
+  "nota/nota-visi-simulasi-2026-12-28.md": {
+   "bait": 2826,
+   "sha256": "88f0104d893b5eda238c4ba1fe3b8eca03af42fa25aa4f271149da19d4bd3e0a"
+  }
+ }
+}

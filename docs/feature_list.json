@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "sumber": "docs/09-laporan-kualiti-dan-ujian.md bahagian 5 (takrif langkah). Status kemajuan hanya di fail ini.",
+  "features": [
+    {
+      "id": 1,
+      "name": "Asas: pangkalan data, emel, sesi, kawalan akses",
+      "passes": false
+    },
+    {
+      "id": 2,
+      "name": "Muat data: KB 12 industri dan data DOSM",
+      "passes": false
+    },
+    {
+      "id": 3,
+      "name": "Kuota dan kos: kaunter, Cost Monitor, kill switch",
+      "passes": false
+    },
+    {
+      "id": 4,
+      "name": "Saluran soalan: Orchestrator, Data Agent, laluan A",
+      "passes": false
+    },
+    {
+      "id": 5,
+      "name": "Laluan B: analisis, laporan, unjuran, semakan angka",
+      "passes": false
+    },
+    {
+      "id": 6,
+      "name": "Pendaftaran, profil, persetujuan, penyimpanan ruangan",
+      "passes": false
+    },
+    {
+      "id": 7,
+      "name": "Keselamatan lanjutan: WAF, had kadar, red-team",
+      "passes": false
+    },
+    {
+      "id": 8,
+      "name": "UI mobile-first dan butang",
+      "passes": false
+    },
+    {
+      "id": 9,
+      "name": "Ujian penerimaan dan audit manual minggu pertama",
+      "passes": false
+    }
+  ]
+}

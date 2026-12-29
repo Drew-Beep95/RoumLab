@@ -1,0 +1,167 @@
+negeri,daerah,tahun_mula,nama_poligon,padanan
+Johor,Batu Pahat,2020,Batu Pahat,tepat
+Johor,Johor Bahru,2020,Johor Bahru,tepat
+Johor,Kluang,2020,Kluang,tepat
+Johor,Kota Tinggi,2020,Kota Tinggi,tepat
+Johor,Kulai,2020,Kulaijaya,alias
+Johor,Mersing,2020,Mersing,tepat
+Johor,Muar,2020,Muar,tepat
+Johor,Pontian,2020,Pontian,tepat
+Johor,Segamat,2020,Segamat,tepat
+Johor,Tangkak,2020,Ledang,alias
+Kedah,Baling,2020,Baling,tepat
+Kedah,Bandar Baharu,2020,Bandar Baharu,tepat
+Kedah,Kota Setar,2020,Kota Setar,tepat
+Kedah,Kuala Muda,2020,Kuala Muda,tepat
+Kedah,Kubang Pasu,2020,Kubang Pasu,tepat
+Kedah,Kulim,2020,Kulim,tepat
+Kedah,Langkawi,2020,Langkawi,tepat
+Kedah,Padang Terap,2020,Padang Terap,tepat
+Kedah,Pendang,2020,Pendang,tepat
+Kedah,Pokok Sena,2020,Pokok Sena,tepat
+Kedah,Sik,2020,Sik,tepat
+Kedah,Yan,2020,Yan,tepat
+Kelantan,Bachok,2020,Bachok,tepat
+Kelantan,Gua Musang,2020,Gua Musang,tepat
+Kelantan,Jeli,2020,Jeli,tepat
+Kelantan,Kecil Lojing,2020,Kecil Lojing,tepat
+Kelantan,Kota Bharu,2020,Kota Bharu,tepat
+Kelantan,Kuala Krai,2020,Kuala Krai,tepat
+Kelantan,Machang,2020,Machang,tepat
+Kelantan,Pasir Mas,2020,Pasir Mas,tepat
+Kelantan,Pasir Puteh,2020,Pasir Puteh,tepat
+Kelantan,Tanah Merah,2020,Tanah Merah,tepat
+Kelantan,Tumpat,2020,Tumpat,tepat
+Melaka,Alor Gajah,2020,Alor Gajah,tepat
+Melaka,Jasin,2020,Jasin,tepat
+Melaka,Melaka Tengah,2020,Melaka Tengah,tepat
+Negeri Sembilan,Jelebu,2020,Jelebu,tepat
+Negeri Sembilan,Jempol,2020,Jempol,tepat
+Negeri Sembilan,Kuala Pilah,2020,Kuala Pilah,tepat
+Negeri Sembilan,Port Dickson,2020,Port Dickson,tepat
+Negeri Sembilan,Rembau,2020,Rembau,tepat
+Negeri Sembilan,Seremban,2020,Seremban,tepat
+Negeri Sembilan,Tampin,2020,Tampin,tepat
+Pahang,Bentong,2020,Bentong,tepat
+Pahang,Bera,2020,Bera,tepat
+Pahang,Cameron Highlands,2020,Cameron Highlands,tepat
+Pahang,Jerantut,2020,Jerantut,tepat
+Pahang,Kuantan,2020,Kuantan,tepat
+Pahang,Lipis,2020,Lipis,tepat
+Pahang,Maran,2020,Maran,tepat
+Pahang,Pekan,2020,Pekan,tepat
+Pahang,Raub,2020,Raub,tepat
+Pahang,Rompin,2020,Rompin,tepat
+Pahang,Temerloh,2020,Temerloh,tepat
+Perak,Bagan Datuk,2020,Bagan Datuk,tepat
+Perak,Batang Padang,2020,Batang Padang,tepat
+Perak,Hilir Perak,2020,Hilir Perak,tepat
+Perak,Hulu Perak,2020,Hulu Perak,tepat
+Perak,Kampar,2020,Kampar,tepat
+Perak,Kerian,2020,Kerian,tepat
+Perak,Kinta,2020,Kinta,tepat
+Perak,Kuala Kangsar,2020,Kuala Kangsar,tepat
+Perak,Larut Dan Matang,2020,Larut dan Matang,tepat
+Perak,Manjung,2020,Manjung,tepat
+Perak,Muallim,2020,Muallim,tepat
+Perak,Perak Tengah,2020,Perak Tengah,tepat
+Perak,Selama,2020,Selama,tepat
+Perlis,Perlis,2020,Perlis,tepat
+Pulau Pinang,Barat Daya,2020,Barat Daya,tepat
+Pulau Pinang,Seberang Perai Selatan,2020,Seberang Perai Selatan,tepat
+Pulau Pinang,Seberang Perai Tengah,2020,Seberang Perai Tengah,tepat
+Pulau Pinang,Seberang Perai Utara,2020,Seberang Perai Utara,tepat
+Pulau Pinang,Timur Laut,2020,Timur Laut,tepat
+Sabah,Beaufort,2020,Beaufort,tepat
+Sabah,Beluran,2020,Beluran,tepat
+Sabah,Kalabakan,2020,Kalabakan,tepat
+Sabah,Keningau,2020,Keningau,tepat
+Sabah,Kinabatangan,2020,Kinabatangan,tepat
+Sabah,Kota Belud,2020,Kota Belud,tepat
+Sabah,Kota Kinabalu,2020,Kota Kinabalu,tepat
+Sabah,Kota Marudu,2020,Kota Marudu,tepat
+Sabah,Kuala Penyu,2020,Kuala Penyu,tepat
+Sabah,Kudat,2020,Kudat,tepat
+Sabah,Kunak,2020,Kunak,tepat
+Sabah,Lahad Datu,2020,Lahad Datu,tepat
+Sabah,Membakut,2025,,tiada
+Sabah,Nabawan,2020,Nabawan / Persiangan,alias
+Sabah,Papar,2020,Papar,tepat
+Sabah,Penampang,2020,Penampang,tepat
+Sabah,Pitas,2020,Pitas,tepat
+Sabah,Putatan,2020,Putatan,tepat
+Sabah,Ranau,2020,Ranau,tepat
+Sabah,Sandakan,2020,Sandakan,tepat
+Sabah,Semporna,2020,Semporna,tepat
+Sabah,Sipitang,2020,Sipitang,tepat
+Sabah,Tambunan,2020,Tambunan,tepat
+Sabah,Tawau,2020,Tawau,tepat
+Sabah,Telupid,2020,Telupid,tepat
+Sabah,Tenom,2020,Tenom,tepat
+Sabah,Tongod,2020,Tongod,tepat
+Sabah,Tuaran,2020,Tuaran,tepat
+Sarawak,Asajaya,2020,Asajaya,tepat
+Sarawak,Bau,2020,Bau,tepat
+Sarawak,Belaga,2020,Belaga,tepat
+Sarawak,Beluru,2020,Beluru,tepat
+Sarawak,Betong,2020,Betong,tepat
+Sarawak,Bintulu,2020,Bintulu,tepat
+Sarawak,Bukit Mabong,2020,Bukit Mabong,tepat
+Sarawak,Dalat,2020,Dalat,tepat
+Sarawak,Daro,2020,Daro,tepat
+Sarawak,Gedong,2025,,tiada
+Sarawak,Julau,2020,Julau,tepat
+Sarawak,Kabong,2020,Kabong,tepat
+Sarawak,Kanowit,2020,Kanowit,tepat
+Sarawak,Kapit,2020,Kapit,tepat
+Sarawak,Kuching,2020,Kuching,tepat
+Sarawak,Lawas,2020,Lawas,tepat
+Sarawak,Limbang,2020,Limbang,tepat
+Sarawak,Lingga,2025,,tiada
+Sarawak,Lubok Antu,2020,Lubok Antu,tepat
+Sarawak,Lundu,2020,Lundu,tepat
+Sarawak,Maradong,2020,Maradong,tepat
+Sarawak,Marudi,2020,Marudi,tepat
+Sarawak,Matu,2020,Matu,tepat
+Sarawak,Miri,2020,Miri,tepat
+Sarawak,Mukah,2020,Mukah,tepat
+Sarawak,Pakan,2020,Pakan,tepat
+Sarawak,Pantu,2025,,tiada
+Sarawak,Pusa,2020,Pusa,tepat
+Sarawak,Samarahan,2020,Samarahan,tepat
+Sarawak,Saratok,2020,Saratok,tepat
+Sarawak,Sarikei,2020,Sarikei,tepat
+Sarawak,Sebauh,2020,Sebauh,tepat
+Sarawak,Sebuyau,2025,,tiada
+Sarawak,Selangau,2020,Selangau,tepat
+Sarawak,Serian,2020,Serian,tepat
+Sarawak,Sibu,2020,Sibu,tepat
+Sarawak,Siburan,2025,,tiada
+Sarawak,Simunjan,2020,Simunjan,tepat
+Sarawak,Song,2020,Song,tepat
+Sarawak,Sri Aman,2020,Sri Aman,tepat
+Sarawak,Subis,2020,Subis,tepat
+Sarawak,Tanjung Manis,2020,Tanjung Manis,tepat
+Sarawak,Tatau,2020,Tatau,tepat
+Sarawak,Tebedu,2020,Tebedu,tepat
+Sarawak,Telang Usan,2020,Telang Usan,tepat
+Selangor,Gombak,2020,Gombak,tepat
+Selangor,Klang,2020,Klang,tepat
+Selangor,Kuala Langat,2020,Kuala Langat,tepat
+Selangor,Kuala Selangor,2020,Kuala Selangor,tepat
+Selangor,Petaling,2020,Petaling,tepat
+Selangor,Sabak Bernam,2020,Sabak Bernam,tepat
+Selangor,Sepang,2020,Sepang,tepat
+Selangor,Ulu Langat,2020,Ulu Langat,tepat
+Selangor,Ulu Selangor,2020,Ulu Selangor,tepat
+Terengganu,Besut,2020,Besut,tepat
+Terengganu,Dungun,2020,Dungun,tepat
+Terengganu,Hulu Terengganu,2020,Hulu Terengganu,tepat
+Terengganu,Kemaman,2020,Kemaman,tepat
+Terengganu,Kuala Nerus,2020,Kuala Nerus,tepat
+Terengganu,Kuala Terengganu,2020,Kuala Terengganu,tepat
+Terengganu,Marang,2020,Marang,tepat
+Terengganu,Setiu,2020,Setiu,tepat
+W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020,Kuala Lumpur,alias
+W.P. Labuan,W.P. Labuan,2020,Labuan,alias
+W.P. Putrajaya,W.P. Putrajaya,2020,,tiada

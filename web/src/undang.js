@@ -1,0 +1,183 @@
+// Teks Terma Penggunaan dan Dasar Privasi (draf, belum disemak peguam). Notis PDPA mesti dalam Bahasa Melayu dan Bahasa Inggeris (Akta 709 seksyen 7(3)):
+// ubah kedua-dua bahasa serentak. Setiap ayat mesti benar mengikut kod. Bila diterbitkan, isi SYARIKAT dan EMEL dan tukar `PRIVACY_NOTICE_VERSION` dalam app/limits.py.
+export const SYARIKAT = ""; // nama entiti berdaftar dan nombor pendaftaran
+export const EMEL = ""; // emel hubungan data peribadi
+
+const siapa = (b) => SYARIKAT || (b === "bm" ? "[nama syarikat akan diisi]" : "[company name to be added]");
+const emel = (b) => EMEL || (b === "bm" ? "[emel akan diisi]" : "[email to be added]");
+
+// Setiap bahagian: [tajuk, ...perenggan]. Perenggan jenis senarai ialah satu senarai titik.
+export const DOKUMEN = {
+  "/privasi": {
+    bm: {
+      tajuk: "Dasar Privasi",
+      bahagian: [
+        ["Ringkasnya", [
+          "Kami simpan data yang perlu untuk akaun dan perbualan anda sahaja.",
+          "Kami tidak menjual data anda dan tidak menggunakannya untuk melatih model AI.",
+          "Anda boleh padam akaun dan semua data anda pada bila-bila masa dalam Tetapan akaun.",
+        ]],
+        ["Siapa kami", `RoumLab dikendalikan oleh ${siapa("bm")}. Untuk soalan, permintaan atau aduan tentang data peribadi, hubungi ${emel("bm")}.`],
+        ["Data yang kami simpan", [
+          "Akaun: emel, nama pengguna, ID sokongan, tarikh daftar, tarikh pengesahan emel dan tarikh terakhir aktif. Kata laluan disimpan sebagai cincangan (hash), bukan teks asal.",
+          "Perbualan: soalan anda, jawapan agent, tajuk ruangan, angka, langkah kerja agent dan cadangan soalan dalam jawapan, penilaian membantu atau tidak membantu anda, serta lokasi dan modal yang anda sebut.",
+          "Projek, Hasil dan laporan, jika anda cipta: nama projek, salinan jawapan yang anda simpan bersama soalannya, laporan yang disusun daripadanya, dan tajuk serta perkara belum diputuskan yang anda tulis dalam laporan.",
+          "Titik mula saya, jika anda isi: status berniaga, produk, lokasi, industri, nama bisnes, saluran jualan, matlamat, modal, keperluan, kebolehan, apa yang sudah ada, siapa yang membantu (tanpa nama), jam seminggu, jenis entiti dan nombor SSM. Kami tidak mengesahkan nombor SSM.",
+          "Catatan jualan, jika anda minta agent mencatatnya atau membenarkan memori: tarikh, barang, bilangan terjual, jumlah jualan, belanja dan rancangan yang anda beritahu.",
+          "Memori agent, jika anda benarkan: apa yang anda sebut tentang bisnes anda, cara jawapan yang anda suka, perkara lain yang anda minta agent ingat, ringkasan ruangan lalu dan kawasan terakhir anda.",
+          "2FA, jika anda hidupkan: rahsia pengesah yang disulitkan dan cincangan kod pemulihan.",
+          "Rekod persetujuan, sesi log masuk, kod jemputan yang digunakan (jika ada), dan penggunaan untuk mengira kuota. Selepas ruangan dipadam, tarikh ciptanya disimpan untuk kuota.",
+        ], "Alamat IP dipegang dalam ingatan sementara pelayan, paling lama 24 jam, untuk menghalang cubaan yang berlebihan. Kami tidak menyimpannya dalam pangkalan data. Penyedia hos mungkin menyimpan log teknikalnya sendiri."],
+        ["Sumber data", "Semua data ini datang daripada anda sendiri dan daripada penggunaan RoumLab. Kami tidak membeli atau mencari data tentang anda di tempat lain."],
+        ["Jangan masukkan", "Jangan taip nombor kad pengenalan, nombor telefon, butiran bank atau kad, maklumat kesihatan, atau data peribadi orang lain. RoumLab tidak memerlukannya."],
+        ["Tujuan", [
+          "Membuka dan melindungi akaun anda.",
+          "Menjawab soalan dan menyimpan ruangan supaya anda boleh membukanya semula.",
+          "Mengira kuota, mengawal kos dan membaiki masalah.",
+          "Membaiki jawapan dengan mengira jenis soalan dan perkataan yang kerap dipakai. Kiraan ini tidak menyimpan ayat, nama atau ID anda, dan satu perkataan hanya boleh dibaca selepas sekurang-kurangnya tiga pengguna berbeza memakainya. Ia disimpan 90 hari.",
+          "Mengkaji pasaran, apabila ciri \"Bantu RoumLab belajar\" dibuka dan hanya jika anda menghidupkannya: kami mengumpul harga jual, kos bahan, sewa, yuran lesen, jenis barang, cara menjual, peringkat bisnes dan daerah yang anda sebut. Butiran ini disimpan berasingan daripada akaun, tanpa nama, emel, nama kedai atau ayat asal, sehingga setahun. Ia dibaca oleh pasukan kami sahaja, selepas sekurang-kurangnya lima pengguna berbeza menyebut perkara yang sama. Anda boleh mematikannya bila-bila masa; butiran yang sudah dikumpul tidak dapat dipadam satu per satu kerana ia tidak dikaitkan dengan anda.",
+          "Menghantar emel tentang akaun, seperti pengesahan dan set semula kata laluan. Kami tidak menghantar emel pemasaran.",
+        ]],
+        ["Wajib atau pilihan", "Emel, kata laluan, nama pengguna dan simpanan perbualan adalah wajib. Tanpanya kami tidak dapat membuka akaun. Titik mula saya, catatan jualan, memori agent dan 2FA adalah pilihan, dan anda masih boleh menggunakan RoumLab tanpanya."],
+        ["Siapa yang menerima data", [
+          "Anthropic (Amerika Syarikat): memproses soalan dan konteks perbualan untuk menulis jawapan, dan mencari di internet jika soalan memerlukannya. Bagi carian internet, hanya soalan anda dan tempat yang anda sebut dihantar. Gambar yang anda lampirkan dihantar untuk dibaca; RoumLab membuang maklumat lokasinya dan tidak menyimpan gambar itu di pelayan. Salinannya kekal dalam pelayar peranti anda sehingga anda memadam ruangan, log keluar atau membersihkan data pelayar, manakala catatan agent tentang isinya disimpan bersama perbualan.",
+          "Voyage AI (Amerika Syarikat): memproses teks soalan dan ringkasan untuk mencari maklumat yang berkaitan, apabila ciri itu digunakan.",
+          "Railway (pelayan di Singapura): menyalurkan soalan dan jawapan antara RoumLab dengan penyedia AI.",
+          "Amazon Web Services (pusat data di Malaysia): menyimpan pangkalan data.",
+          "Cloudflare (rangkaian global): melindungi laman dan menyalurkan trafik.",
+          "Penyedia penghantaran emel: menerima alamat emel anda untuk menghantar emel akaun.",
+          "Pihak berkuasa, jika undang-undang mewajibkan.",
+        ], "Kami tidak menghantar emel akaun, nama pengguna, atau nama bisnes dan nombor SSM dalam Titik mula saya kepada penyedia AI. Butiran lain, cara jawapan, dan catatan yang dibuat dalam ruangan itu dihantar bersama setiap soalan, dengan paling banyak lima catatan perkara lain. Dalam ruangan projek, Hasil yang disimpan dan catatan jualan projek itu turut dihantar; dalam ruangan tanpa projek, hanya catatan jualan ruangan itu dihantar. Catatan ruangan lain tidak dibawa. Ringkasan ruangan lalu dihantar hanya jika anda mahu menyambungnya. Teks yang dikesan mengandungi nombor kad pengenalan, telefon, akaun bank, kad, emel atau nombor rumah disekat dalam peranti anda sebelum dihantar. Nama yang anda perkenalkan, contohnya \"nama saya Ali\", ditutup apabila dikesan. Teks lain yang anda taip akan dihantar."],
+        ["Data di luar Malaysia", "Pangkalan data disimpan di Malaysia, tetapi sebahagian penerima di atas memproses data di luar Malaysia. Dengan mendaftar, anda bersetuju dengan pemindahan ini untuk tujuan yang dinyatakan."],
+        ["Tempoh simpanan", [
+          "Akaun dan perbualan: sehingga anda memadamnya.",
+          "Memori agent: sehingga anda mematikan memori atau memadam akaun. Memadam ruangan turut memadam ringkasan dan catatannya. Cara jawapan kekal kerana ia dipakai dalam semua ruangan.",
+          "Projek, Hasil dan laporan: sehingga anda memadamnya. Memadam projek turut memadam Hasil dan laporan di dalamnya. Memadam ruangan tidak memadam jawapan dan soalan yang sudah disimpan dalam Hasil, dan memadam Hasil tidak memadam laporan yang sudah dibuat.",
+          "Titik mula saya: sehingga anda mengosongkan atau memadamnya.",
+          "Catatan jualan: sehingga anda memadamnya. Memadam ruangan atau projek tidak memadam catatan jualan.",
+          "Sesi log masuk sah 30 hari dan pautan emel sah 24 jam. Rekod yang tamat dipadam secara berkala.",
+          "Salinan sandaran: paling lama 30 hari selepas data dipadam.",
+        ], "Penyedia AI menyimpan salinan untuk tempoh terhad mengikut dasar mereka sendiri."],
+        ["Pilihan dan hak anda", [
+          "Lihat perbualan anda dalam ruangan, dan padam ruangan, projek, Hasil atau laporan satu demi satu.",
+          "Lihat, ubah atau padam Titik mula saya, setiap catatan jualan dan setiap catatan dalam Memori agent.",
+          "Matikan memori agent pada bila-bila masa. Semua yang diingat dipadam serta-merta.",
+          "Padam akaun dan semua data dalam Tetapan akaun. Ini juga cara menarik balik persetujuan simpanan.",
+          `Muat turun salinan data anda dalam Tetapan akaun, atau minta salinan itu melalui emel jika anda tidak boleh log masuk. Anda juga boleh minta kami membetulkan atau mengehadkan penggunaannya, atau buat aduan melalui ${emel("bm")}.`,
+        ], "Anda juga boleh membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi Malaysia."],
+        ["Keselamatan", "Teks mesej, projek, Hasil, laporan, ringkasan, catatan agent, catatan jualan dan Titik mula saya disulitkan dalam pangkalan data, dan data setiap pengguna diasingkan. Tiada sistem yang selamat sepenuhnya. Jika berlaku kebocoran data, kami akan memaklumkan pihak berkuasa dan anda seperti yang dikehendaki undang-undang."],
+        ["Kuki", "Kami menggunakan satu kuki sahaja, untuk mengekalkan log masuk anda. Tiada kuki iklan atau penjejakan. Pilihan bahasa, tema, saiz teks dan salinan gambar yang anda lampirkan disimpan dalam pelayar anda sahaja."],
+        ["Umur", "RoumLab untuk pengguna berumur 18 tahun ke atas. Kami tidak mengumpul data kanak-kanak dengan sengaja."],
+        ["Perubahan", "Jika dasar ini berubah dengan ketara, kami akan memaklumkan anda sebelum perubahan berkuat kuasa dan meminta persetujuan semula jika perlu."],
+      ],
+    },
+    en: {
+      tajuk: "Privacy Policy",
+      bahagian: [
+        ["In short", [
+          "We keep only the data needed for your account and conversations.",
+          "We do not sell your data or use it to train AI models.",
+          "You can delete your account and all your data at any time under Account settings.",
+        ]],
+        ["Who we are", `RoumLab is operated by ${siapa("en")}. For questions, requests or complaints about personal data, contact ${emel("en")}.`],
+        ["Data we keep", [
+          "Account: email, username, support ID, sign-up date, email verification date and last active date. Your password is kept as a hash, not as the original text.",
+          "Conversations: your questions, the agent's answers, room titles, figures, the agent's steps and suggested questions in answers, your helpful or not helpful ratings, and any location and capital you mention.",
+          "Projects, saved answers and reports, if you create them: project names, copies of the answers you save with their questions, the reports built from them, and the titles and undecided points you write in reports.",
+          "My starting point, if you fill it in: business status, products, location, industry, business name, sales channel, goal, capital, needs, skills, what you already have, who helps you (no names), hours a week, entity type and SSM number. We do not verify the SSM number.",
+          "Sales log, if you ask the agent to record it or allow memory: the date, item, number sold, sales amount, spending and plan you tell us.",
+          "Agent memory, if you allow it: what you say about your business, how you like to be answered, other things you ask the agent to remember, summaries of past rooms and your last area.",
+          "2FA, if you turn it on: an encrypted authenticator secret and hashes of your recovery codes.",
+          "Records of consent, login sessions, any invite code used, and usage for working out your quota. After a room is deleted, its creation date is kept for the quota.",
+        ], "Your IP address is held in the server's temporary memory for at most 24 hours to block excessive attempts. We do not store it in our database. Our hosting provider may keep its own technical logs."],
+        ["Where the data comes from", "All of this data comes from you and from your use of RoumLab. We do not buy or look up data about you elsewhere."],
+        ["Please do not enter", "Do not type identity card numbers, phone numbers, bank or card details, health information, or other people's personal data. RoumLab does not need them."],
+        ["Purposes", [
+          "To open and protect your account.",
+          "To answer questions and save rooms so that you can open them again.",
+          "To work out quotas, control costs and fix problems.",
+          "To improve answers by counting the types of question and the words used most often. These counts do not store your sentences, name or ID, and a word can be read only after at least three different users have used it. They are kept for 90 days.",
+          "To study the market, once the \"Help RoumLab learn\" feature is open and only if you turn it on: we collect the selling prices, ingredient costs, rent, licence fees, types of goods, ways of selling, business stage and district that you mention. These details are stored separately from your account, without your name, email, shop name or original sentences, for up to a year. Only our team reads them, after at least five different users have mentioned the same thing. You can turn it off at any time; details already collected cannot be deleted one by one because they are not linked to you.",
+          "To send account emails, such as verification and password resets. We do not send marketing emails.",
+        ]],
+        ["Required or optional", "Email, password, username and saved conversations are required. Without them we cannot open an account. My starting point, the sales log, agent memory and 2FA are optional, and you can still use RoumLab without them."],
+        ["Who receives the data", [
+          "Anthropic (United States): processes questions and conversation context to write answers, and searches the internet when a question needs it. For internet searches, only your question and any place you mention are sent. Pictures you attach are sent to be read; RoumLab removes their location details and does not keep the picture on its servers. A copy stays in your device's browser until you delete the room, log out or clear browser data, while the agent's notes about it are saved with the conversation.",
+          "Voyage AI (United States): processes question and summary text to find related information, when that feature is used.",
+          "Railway (servers in Singapore): passes questions and answers between RoumLab and the AI provider.",
+          "Amazon Web Services (data centre in Malaysia): stores the database.",
+          "Cloudflare (global network): protects the site and carries traffic.",
+          "An email delivery provider: receives your email address to send account emails.",
+          "Authorities, where the law requires it.",
+        ], "We do not send your account email, your username, or the business name and SSM number in My starting point to AI providers. Other details, answer preferences and the notes made in that room are sent with every question, with at most five notes about other things. In a project room, its saved answers and its sales log are also sent; in a room without a project, only that room's sales entries are sent. Notes from other rooms are not carried over. Summaries of past rooms are sent only if you want to continue from them. Text detected as containing identity card, phone, bank account or card numbers, emails or house numbers is blocked on your device before it is sent. A name you introduce, such as \"my name is Ali\", is hidden when detected. Other text you type will be sent."],
+        ["Data outside Malaysia", "The database is kept in Malaysia, but some of the recipients above process data outside Malaysia. By signing up, you consent to this transfer for the purposes stated."],
+        ["How long we keep it", [
+          "Account and conversations: until you delete them.",
+          "Agent memory: until you turn memory off or delete your account. Deleting a room also deletes its summary and notes. Answer preferences stay because every room uses them.",
+          "Projects, saved answers and reports: until you delete them. Deleting a project also deletes the saved answers and reports in it. Deleting a room does not delete answers and questions you have already saved, and deleting a saved answer does not delete reports already made.",
+          "My starting point: until you clear or delete it.",
+          "Sales log: until you delete it. Deleting a room or project does not delete sales entries.",
+          "Login sessions are valid for 30 days and email links for 24 hours. Expired records are deleted regularly.",
+          "Backup copies: at most 30 days after the data is deleted.",
+        ], "AI providers keep copies for a limited period under their own policies."],
+        ["Your choices and rights", [
+          "See your conversations in your rooms, and delete rooms, projects, saved answers or reports one by one.",
+          "See, edit or delete My starting point, each sales entry and each note in Agent memory.",
+          "Turn off agent memory at any time. Everything remembered is deleted immediately.",
+          "Delete your account and all data under Account settings. This is also how you withdraw consent to storage.",
+          `Download a copy of your data in Account settings, or ask for it by email if you cannot log in. You can also ask us to correct it or limit its use, or make a complaint through ${emel("en")}.`,
+        ], "You may also complain to the Personal Data Protection Commissioner of Malaysia."],
+        ["Security", "Message text, projects, saved answers, reports, summaries, agent notes, the sales log and My starting point are encrypted in the database, and each user's data is kept separate. No system is completely secure. If a data breach happens, we will notify the authorities and you as the law requires."],
+        ["Cookies", "We use one cookie only, to keep you logged in. There are no advertising or tracking cookies. Your language, theme, text size and copies of pictures you attach are kept in your browser only."],
+        ["Age", "RoumLab is for users aged 18 and above. We do not knowingly collect children's data."],
+        ["Changes", "If this policy changes significantly, we will tell you before the change takes effect and ask for your consent again where needed."],
+      ],
+    },
+  },
+  "/terma": {
+    bm: {
+      tajuk: "Terma Penggunaan",
+      bahagian: [
+        ["Persetujuan", `RoumLab dikendalikan oleh ${siapa("bm")}. Dengan membuka akaun, anda bersetuju dengan terma ini dan mengesahkan bahawa anda berumur 18 tahun ke atas.`],
+        ["Apa itu RoumLab", "RoumLab ialah alat kajian pasaran Malaysia yang menggunakan AI. Semasa beta, perkhidmatan ini percuma, mempunyai had penggunaan dan boleh berubah."],
+        ["Bukan nasihat", "Jawapan ialah maklumat penyelidikan sahaja, bukan nasihat kewangan, pelaburan, undang-undang atau cukai. Dapatkan nasihat profesional sebelum membuat keputusan penting."],
+        ["Ketepatan", "AI boleh tersilap dan data boleh lapuk. Setiap angka pasaran dipaparkan dengan sumber, tarikh dan status supaya anda boleh menyemaknya. Angka unjuran ialah anggaran, bukan jaminan hasil."],
+        ["Akaun anda", "Berikan emel yang betul, simpan kata laluan dengan selamat dan jangan kongsi akaun. Beritahu kami jika anda rasa akaun anda digunakan oleh orang lain."],
+        ["Penggunaan yang dilarang", [
+          "Melanggar undang-undang, menipu atau memudaratkan orang lain.",
+          "Memasukkan data peribadi orang lain.",
+          "Mengelak kuota, mengganggu sistem atau cuba mengakses data pengguna lain.",
+          "Mengambil kandungan RoumLab secara automatik atau pukal.",
+        ]],
+        ["Kandungan", "Soalan dan maklumat yang anda masukkan kekal milik anda. Anda membenarkan kami memprosesnya untuk menyediakan perkhidmatan. Anda boleh menggunakan jawapan untuk bisnes anda. Data daripada pihak ketiga tertakluk pada lesen sumbernya, jadi kekalkan sumber yang dinyatakan."],
+        ["Kuota dan gangguan", "Had penggunaan dipaparkan dalam aplikasi. Perkhidmatan mungkin terhenti untuk penyelenggaraan, kerana kos atau kerana masalah pembekal."],
+        ["Penamatan", "Anda boleh memadam akaun pada bila-bila masa. Kami boleh menggantung akaun yang melanggar terma ini, dan akan memberitahu sebabnya jika undang-undang membenarkan. Anda masih boleh meminta data anda dipadam."],
+        ["Tanggungjawab", "Setakat yang dibenarkan undang-undang, kami tidak bertanggungjawab atas kerugian yang timbul daripada keputusan yang dibuat berdasarkan jawapan RoumLab. Terma ini tidak mengurangkan hak anda sebagai pengguna di bawah undang-undang Malaysia."],
+        ["Perubahan dan undang-undang", "Kami akan memaklumkan anda tentang perubahan penting sebelum ia berkuat kuasa. Terma ini tertakluk pada undang-undang Malaysia."],
+        ["Hubungi kami", emel("bm")],
+      ],
+    },
+    en: {
+      tajuk: "Terms of Use",
+      bahagian: [
+        ["Agreement", `RoumLab is operated by ${siapa("en")}. By opening an account, you agree to these terms and confirm that you are aged 18 or above.`],
+        ["What RoumLab is", "RoumLab is a Malaysian market research tool that uses AI. During the beta, the service is free, has usage limits and may change."],
+        ["Not advice", "Answers are research information only, not financial, investment, legal or tax advice. Get professional advice before making important decisions."],
+        ["Accuracy", "AI can make mistakes and data can become outdated. Each market figure is shown with its source, date and status so that you can check it. Projected figures are estimates, not guaranteed results."],
+        ["Your account", "Give a correct email, keep your password safe and do not share your account. Tell us if you think someone else is using your account."],
+        ["Prohibited use", [
+          "Breaking the law, deceiving or harming others.",
+          "Entering other people's personal data.",
+          "Avoiding quotas, disrupting the system or trying to access other users' data.",
+          "Taking RoumLab content automatically or in bulk.",
+        ]],
+        ["Content", "The questions and information you enter remain yours. You allow us to process them to provide the service. You may use the answers for your business. Third-party data is subject to its source's licence, so keep the stated source."],
+        ["Quotas and interruptions", "Usage limits are shown in the application. The service may stop for maintenance, because of costs or because of supplier problems."],
+        ["Ending the service", "You can delete your account at any time. We may suspend accounts that break these terms, and will tell you why where the law allows. You can still ask for your data to be deleted."],
+        ["Liability", "To the extent the law allows, we are not responsible for losses arising from decisions made based on RoumLab answers. These terms do not reduce your rights as a consumer under Malaysian law."],
+        ["Changes and governing law", "We will tell you about important changes before they take effect. These terms are governed by Malaysian law."],
+        ["Contact us", emel("en")],
+      ],
+    },
+  },
+};

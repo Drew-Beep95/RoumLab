@@ -1,0 +1,4 @@
+# Claude Progress
+## Session 1
+- HarnessKit initialized (merge mode, CLAUDE.md untouched)
+- 0 of 9 build steps done

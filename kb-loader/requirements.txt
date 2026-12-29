@@ -1,0 +1,5 @@
+# Langkah 1 hingga 3 (parse, sahkan, chunk): tiada pakej luar, hanya Python 3.11+ dan unittest
+# Langkah 4 sahaja (embed dan simpan):
+voyageai
+psycopg[binary]
+pgvector

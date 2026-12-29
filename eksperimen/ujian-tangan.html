@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ujian tangan</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #151020; color: #f3eefb; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  button { font-size: 16px; padding: 12px 20px; border: 0; border-radius: 10px; background: #cdbbf0; color: #2d2937; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  ol { padding-left: 20px; line-height: 1.7; }
+  .baik { color: #9be59b; } .gagal { color: #ff9c9c; }
+  #nombor { font-size: 18px; margin: 12px 0; min-height: 24px; }
+  #bingkai { position: relative; width: 640px; max-width: 100%; transform: scaleX(-1); }
+  video, canvas { display: block; width: 100%; }
+  canvas { position: absolute; left: 0; top: 0; height: 100%; }
+</style>
+</head>
+<body>
+<h1>Ujian tangan</h1>
+<p>Gambar kamera diproses dalam laptop ini sahaja, tidak dihantar dan tidak disimpan. Internet diperlukan untuk muat turun pengesan.</p>
+<button id="mula">Mula</button>
+<button id="tukar" hidden></button>
+<ol id="log"></ol>
+<div id="nombor"></div>
+<div id="bingkai"><video id="video" playsinline muted></video><canvas id="lukis"></canvas></div>
+
+<script>
+// Skrip biasa (bukan modul) supaya sebarang kegagalan memuat tetap ditulis pada skrin.
+const VERSI = "1.5.0";
+const PUSTAKA = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@" + VERSI;
+const MODEL = [
+  "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+  "https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full/resolve/main/hand_landmarker.task"
+];
+const butang = document.getElementById("mula");
+const video = document.getElementById("video");
+const lukis = document.getElementById("lukis");
+const nombor = document.getElementById("nombor");
+const tukar = document.getElementById("tukar");
+let aktif = null, guna = "GPU";
+
+function tulis(teks, jenis) {
+  const li = document.createElement("li");
+  li.textContent = teks;
+  if (jenis) li.className = jenis;
+  document.getElementById("log").appendChild(li);
+  return li;
+}
+const punca = e => (e && (e.message || e.name)) || String(e);
+
+async function binaPengesan(vision, pilihan) {
+  const fail = await vision.FilesetResolver.forVisionTasks(PUSTAKA + "/wasm");
+  let ralat;
+  for (const delegate of [pilihan, pilihan === "GPU" ? "CPU" : "GPU"]) {
+    for (const url of MODEL) {
+      try {
+        const p = await vision.HandLandmarker.createFromOptions(fail, {
+          baseOptions: { modelAssetPath: url, delegate },
+          runningMode: "VIDEO",
+          numHands: 1
+        });
+        return { p, delegate };
+      } catch (e) { ralat = e; }
+    }
+  }
+  throw ralat;
+}
+
+butang.onclick = async () => {
+  butang.disabled = true;
+  document.getElementById("log").textContent = "";
+  let langkah = "Pustaka";
+  try {
+    const vision = await import(PUSTAKA + "/vision_bundle.mjs");
+    tulis("Pustaka: siap", "baik");
+
+    langkah = "Model";
+    const tunggu = tulis("Model: sedang dimuat turun, tunggu sekejap...");
+    const { p, delegate } = await binaPengesan(vision, "GPU");
+    aktif = p; guna = delegate;
+    tunggu.textContent = "Model: siap (guna " + delegate + ")";
+    tunggu.className = "baik";
+
+    langkah = "Kamera";
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+    await video.play();
+    lukis.width = video.videoWidth;
+    lukis.height = video.videoHeight;
+    tulis("Kamera: siap (" + video.videoWidth + " x " + video.videoHeight + ")", "baik");
+    tulis("Tunjuk satu tangan, tapak terbuka.");
+    sediaTukar(vision);
+    jalan(vision);
+  } catch (e) {
+    tulis(langkah + ": GAGAL. " + punca(e), "gagal");
+    tulis("Ambil screenshot skrin ini dan hantar.", "gagal");
+    butang.disabled = false;
+  }
+};
+
+function sediaTukar(vision) {
+  const label = () => { tukar.textContent = "Tukar kepada " + (guna === "GPU" ? "CPU" : "GPU"); };
+  label();
+  tukar.hidden = false;
+  tukar.onclick = async () => {
+    tukar.disabled = true;
+    const lama = aktif;
+    aktif = null;
+    nombor.textContent = "Sedang menukar, tunggu sekejap...";
+    try {
+      const { p, delegate } = await binaPengesan(vision, guna === "GPU" ? "CPU" : "GPU");
+      lama.close();
+      aktif = p; guna = delegate;
+      tulis("Sekarang guna " + guna, "baik");
+    } catch (e) {
+      aktif = lama;
+      tulis("Tukar: GAGAL. " + punca(e), "gagal");
+    }
+    label();
+    tukar.disabled = false;
+  };
+}
+
+function jalan(vision) {
+  const ctx = lukis.getContext("2d");
+  const sambungan = vision.HandLandmarker.HAND_CONNECTIONS;
+  let masaVideo = -1, bingkai = 0, jumlahMs = 0, mula = performance.now();
+  function satu() {
+    if (!aktif) { bingkai = 0; jumlahMs = 0; mula = performance.now(); }
+    else if (video.currentTime !== masaVideo) {
+      masaVideo = video.currentTime;
+      const t = performance.now();
+      let hasil;
+      try {
+        hasil = aktif.detectForVideo(video, t);
+      } catch (e) {
+        tulis("Pengesan: GAGAL. " + punca(e), "gagal");
+        butang.disabled = false;
+        return;
+      }
+      jumlahMs += performance.now() - t;
+      bingkai++;
+      ctx.clearRect(0, 0, lukis.width, lukis.height);
+      const tangan = hasil.landmarks[0];
+      if (tangan) {
+        ctx.strokeStyle = "#e5a3cb";
+        ctx.lineWidth = 4;
+        for (const s of sambungan) {
+          ctx.beginPath();
+          ctx.moveTo(tangan[s.start].x * lukis.width, tangan[s.start].y * lukis.height);
+          ctx.lineTo(tangan[s.end].x * lukis.width, tangan[s.end].y * lukis.height);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#9be59b";
+        for (const n of tangan) {
+          ctx.beginPath();
+          ctx.arc(n.x * lukis.width, n.y * lukis.height, 6, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+      const lalu = performance.now() - mula;
+      if (lalu >= 1000) {
+        nombor.textContent = guna + ": " + (tangan ? "Tangan dikesan. " : "Tiada tangan. ") +
+          Math.round(bingkai * 1000 / lalu) + " bingkai sesaat, " +
+          Math.round(jumlahMs / bingkai) + " ms setiap bingkai.";
+        bingkai = 0; jumlahMs = 0; mula = performance.now();
+      }
+    }
+    requestAnimationFrame(satu);
+  }
+  satu();
+}
+</script>
+</body>
+</html>

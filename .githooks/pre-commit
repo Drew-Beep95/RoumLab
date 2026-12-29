@@ -1,0 +1,32 @@
+#!/bin/sh
+# Hook pra-commit (Faz setuju 2026-10-22). Aktifkan sekali: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# 1. Tiada kunci Claude dalam apa-apa yang ditambah (fail hook sendiri dikecualikan).
+if git diff --cached -U0 -- . ':!.githooks' | grep -E '^\+.*sk-ant-[A-Za-z0-9_-]{20,}' >/dev/null; then
+  echo "Hook pra-commit: kunci sk-ant- dijumpai dalam perubahan. Commit ditolak." >&2
+  exit 1
+fi
+
+# 2. Cabang agent/* tidak boleh ubah peraturan, agent, hook atau ujian peraturan.
+branch=$(git rev-parse --abbrev-ref HEAD)
+case "$branch" in
+  agent/*)
+    dilarang=$(git diff --cached --name-only | grep -E '^(CLAUDE\.md|\.claude/|\.githooks/|docs/04-undang-undang-dan-privasi\.md|app/tests/test_rules\.py)') || true
+    if [ -n "$dilarang" ]; then
+      echo "Hook pra-commit: cabang $branch tidak boleh ubah fail berikut:" >&2
+      echo "$dilarang" >&2
+      exit 1
+    fi
+    ;;
+esac
+
+# 3. Kedua-dua suite ujian mesti lulus.
+for suite in "app/tests -t ." "kb-loader/tests"; do
+  if ! hasil=$(python3 -m unittest discover -s $suite 2>&1); then
+    echo "$hasil" | tail -25 >&2
+    echo "Hook pra-commit: ujian gagal ($suite). Commit ditolak." >&2
+    exit 1
+  fi
+done
+exit 0

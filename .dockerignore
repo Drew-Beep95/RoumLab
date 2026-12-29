@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.githooks
+**/node_modules
+**/__pycache__
+**/tests
+.env
+data
+out
+progress
+nota
+kb-candidates
+web/dist
+web/uji

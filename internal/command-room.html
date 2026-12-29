@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RoumLab: Bilik kerja</title>
+<style>
+/*FON*/
+  /* Bilik dalaman baharu (Faz 2026-12-27; lakaran dalam nota/nota-bilik-dalaman-baharu-2026-12-27.md). Warna daripada bahagian 7.1 dokumen 11: rupa cerah, dan rupa malam yang sama dengan app. */
+  :root { color-scheme:light; --latar:#E6DAF7; --kad:#FFFFFF; --medan:#F7F2FB; --ink:#2A1245; --lembut:#4A2A7A; --ungu:#5B2A9E; --garis:#CDB4C9; --amaran:#8E0F6F; --utama:#2A1245; --atas:#FFFFFF; --s0:#5B2A9E; --s1:#A992DC; --s2:#E04BB5; --s3:#F3B3D3; }
+  :root[data-rupa=malam] { color-scheme:dark; --latar:#2D2937; --kad:#3D384A; --medan:#2D2937; --ink:#F4F0FA; --lembut:#C8BFD8; --ungu:#CDBBF0; --garis:#6A6280; --amaran:#F3B3D3; --utama:#F4F0FA; --atas:#2D2937; --s0:#CDBBF0; --s1:#8F7FB5; --s2:#F3B3D3; --s3:#6A5566; }
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  body { margin:0; background:var(--latar); color:var(--ink); font:500 16px/1.5 Oxanium,Nunito,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { min-height:44px; padding:8px 16px; background:var(--latar); border:0; border-radius:14px; font-weight:700; line-height:1.25; cursor:pointer; }
+  button.utama { background:var(--utama); color:var(--atas); } button.bahaya { background:transparent; color:var(--amaran); border:2px solid var(--amaran); } button:disabled { opacity:.55; cursor:default; }
+  button.teks { background:transparent; color:var(--ungu); padding:8px 4px; } .isi button, .kotak button { max-width:100%; }
+  :focus-visible { outline:3px solid var(--ungu); outline-offset:2px; }
+  input, select, textarea { width:100%; min-height:44px; padding:10px 14px; background:var(--medan); border:2px solid var(--garis); border-radius:14px; resize:vertical; }
+  label { display:flex; flex-direction:column; gap:6px; font-weight:700; } label input, label textarea { font-weight:500; }
+  h1 { margin:0; font-size:26px; line-height:32px; } h2 { margin:0; font-size:20px; line-height:26px; } h3 { margin:0; font-size:16px; line-height:22px; } p { margin:0; overflow-wrap:anywhere; } ul, ol { margin:0; }
+  a { color:var(--ungu); font-weight:700; overflow-wrap:anywhere; } .nama { font-family:'Pixelify Sans',Oxanium,Nunito,system-ui,sans-serif; font-size:26px; font-weight:700; line-height:32px; }
+  .lembut, .hint2 { color:var(--lembut); font-size:15px; line-height:22px; } .amaran { color:var(--amaran); font-weight:700; } .baris { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .susun { display:flex; flex-direction:column; gap:12px; }
+  .robot { flex:none; width:36px; height:36px; shape-rendering:crispEdges; } button.robotB { flex:none; width:44px; height:44px; padding:4px; background:transparent; min-height:44px; }
+  summary { min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; color:var(--ungu); } summary::after { content:'+'; margin-left:8px; } details[open] > summary::after { content:'\2212'; } #industri summary::after { display:none; } details > :not(summary) { margin-top:4px; }
+  /* rangka: telefon menu di bawah, desktop menu di kiri */
+  #app { height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+  #kepala { padding:14px 20px 12px; display:flex; align-items:center; justify-content:space-between; gap:12px; } #kepala .baris { gap:4px; flex-wrap:nowrap; } #kepala button { font-size:14px; padding:8px 10px; background:transparent; color:var(--ungu); }
+  #isi { min-height:0; overflow-y:auto; background:var(--kad); border-radius:28px 28px 0 0; padding:22px 20px 28px; }
+  #nav { background:var(--kad); border-top:1.5px solid var(--garis); padding:8px 8px max(10px, env(safe-area-inset-bottom)); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; }
+  #nav button { min-height:48px; padding:0; background:transparent; font-size:14px; position:relative; } #nav button[aria-current] { background:var(--utama); color:var(--atas); }
+  #nav b { position:absolute; top:-2px; right:2px; min-width:20px; height:20px; border-radius:10px; background:#B0138A; color:#FFFFFF; font-size:12px; line-height:20px; padding:0 5px; }
+  .skrin { display:flex; flex-direction:column; gap:26px; max-width:1180px; margin:0 auto; } .lajur { display:flex; flex-direction:column; gap:26px; min-width:0; } .bhg { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .kotak { background:var(--medan); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; } .jajar { display:flex; justify-content:space-between; gap:12px; }
+  .garisan { list-style:none; padding:0; } .garisan > li { padding:16px 0; border-top:1.5px solid var(--garis); display:flex; gap:12px; } .garisan > li:last-child { border-bottom:1.5px solid var(--garis); } .garisan > li > div { flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
+  .pilih { display:flex; flex-wrap:wrap; gap:8px; } .pilih button[aria-pressed=true] { background:var(--utama); color:var(--atas); }
+  .benang { display:flex; flex-direction:column; gap:14px; } .kata { display:flex; gap:10px; } .kata > div { flex:1; min-width:0; }
+  #senaraiIsu { display:flex; flex-direction:column; } .isuB { width:100%; border-radius:0; border-top:1.5px solid var(--garis); background:transparent; text-align:left; padding:14px 0; display:flex; gap:12px; align-items:flex-start; } .isuB span { display:block; font-weight:500; font-size:14px; line-height:20px; color:var(--lembut); } .isuB[aria-expanded=true] b { color:var(--ungu); }
+  #senaraiIsu .benang { padding:2px 0 20px; }
+  .robotS { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; } .robotS button { background:var(--medan); padding:10px 4px; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:13px; line-height:17px; min-height:92px; }
+  .lima { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; } .lima b { display:block; font-size:19px; line-height:25px; } .lima span { font-size:12px; line-height:17px; color:var(--lembut); }
+  .besar { font-size:44px; line-height:48px; font-weight:700; } .bar { display:flex; height:14px; gap:2px; border-radius:7px; overflow:hidden; background:var(--s3); } .bar i { background:var(--s0); } .bar i + i { background:var(--s1); } .bar i + i + i { background:var(--s2); }
+  .tahap { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; } .tahap i { height:12px; background:var(--garis); } .tahap i.on { background:var(--s0); }
+  .dua { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .dua .kotak { padding:14px; gap:6px; font-size:15px; line-height:21px; } .dua .kini { background:var(--latar); } .potong { max-height:340px; overflow-y:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .jadual { width:100%; border-collapse:collapse; font-size:15px; line-height:21px; } .jadual th, .jadual td { text-align:left; vertical-align:top; padding:8px 8px 8px 0; border-bottom:1.5px solid var(--garis); overflow-wrap:anywhere; } .jadual th { color:var(--lembut); } .gulung { overflow-x:auto; }
+  .legenda { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; line-height:20px; } .legenda i { display:inline-block; width:12px; height:12px; margin-right:6px; }
+  .indB { width:100%; background:transparent; padding:6px 0; text-align:left; font-weight:500; display:flex; flex-direction:column; gap:6px; border-radius:0; }
+  .kad { border-top:1.5px solid var(--garis); padding:16px 0; display:flex; flex-direction:column; gap:10px; } .kad .soalan { align-self:flex-end; max-width:85%; background:var(--latar); border-radius:18px 18px 4px 18px; padding:10px 14px; } .kad .jawapan { white-space:pre-wrap; overflow-wrap:anywhere; } .kad .on { background:var(--utama); color:var(--atas); } .plain { padding-left:20px; } .plain li { margin:4px 0; }
+  .meter { height:12px; background:var(--garis); } .meter span { display:block; height:100%; background:var(--s0); } .adm { display:flex; flex-wrap:wrap; gap:8px; } .adm input { flex:1 1 160px; width:auto; }
+  @media (min-width:900px) {
+    #app { grid-template:auto minmax(0,1fr) / 208px minmax(0,1fr); } #kepala { grid-column:1 / 3; padding:16px 24px 14px; } #isi { grid-row:2; grid-column:2; border-radius:28px 0 0 0; padding:32px 40px 48px; }
+    #nav { grid-row:2; grid-column:1; background:transparent; border:0; padding:8px 12px; display:flex; flex-direction:column; gap:4px; } #nav button { text-align:left; padding:0 16px; font-size:16px; flex:none; } #nav b { top:14px; right:12px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:26px 48px; align-items:start; } .grid.isu { grid-template-columns:minmax(260px,340px) minmax(0,1fr); } .robotS { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+    #benangKanan { position:sticky; top:0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="robot" viewBox="0 0 12 12"><path fill="currentColor" d="M5 0h2v2H5zM1 2h10v7H1zM0 4h1v3H0zM11 4h1v3h-1zM3 10h6v2H3z"/><path fill="#2A1245" d="M2 4h8v3H2z"/><path fill="#FFFFFF" d="M3 5h2v1H3zM7 5h2v1H7z"/></symbol></svg>
+<div id="app">
+  <header id="kepala"><div class="nama">RoumLab</div><div class="baris"><button type="button" id="rupa">Rupa malam</button><button type="button" id="keluar">Log keluar</button></div></header>
+  <main id="isi" tabindex="-1">
+    <div class="skrin" id="s-hari">
+      <div><h1 id="fazBar" role="status">Memuatkan data...</h1><p class="lembut" id="semakan"></p></div>
+      <div class="grid"><div class="lajur"><section class="bhg"><ul class="garisan" id="perlu"></ul><p class="hint2" id="hariMesej" role="alert"></p></section>
+          <section class="bhg" id="kerjaBhg" hidden><div class="jajar"><h2>Kerja yang awak luluskan</h2></div><ul class="garisan" id="kerja"></ul><div class="baris"><button type="button" class="utama" id="salinSemua">Salin semua arahan</button></div><p class="hint2">Tampal arahan ini dalam chat Claude. Bilik ini tidak boleh mengubah kod atau data sendiri.</p></section></div>
+        <div class="lajur"><section class="bhg"><h2>Laporan pagi</h2><div class="susun" id="pagi"></div></section>
+          <section class="kotak"><h3>Berjalan sendiri</h3><div class="susun" id="jadual"></div></section></div></div>
+    </div>
+    <div class="skrin" id="s-jabatan" hidden>
+      <h1>Bilik Jabatan</h1><div class="pilih" id="tapis" role="group" aria-label="Tapis masalah"></div><p class="hint2" id="isuMesej" role="alert"></p>
+      <div class="grid isu"><div id="senaraiIsu"></div><div id="benangKanan" class="benang" hidden></div></div>
+      <section class="kotak"><h3>Detector, 7 hari</h3><div class="lima" id="detector"></div><p class="hint2" id="detectorNota"></p></section>
+      <section class="bhg"><h2>Semua jabatan</h2><div class="robotS" id="semuaJabatan"></div></section>
+    </div>
+    <div class="skrin" id="s-profil" hidden></div>
+    <div class="skrin" id="s-ujian" hidden>
+      <h1>Ujian automatik</h1><p class="hint2" id="latihMesej" role="alert"></p>
+      <div class="grid"><div class="lajur"><section class="kotak" id="matang"></section>
+          <section class="bhg"><div class="pilih" id="saiz" role="group" aria-label="Bilangan soalan"></div><div id="hasil" class="susun"></div><div class="baris" id="latihButang"></div></section>
+          <section class="bhg" id="puncaBhg"><h2>Punca kegagalan</h2><ul class="garisan" id="punca"></ul><details id="gagalBhg"><summary>Baca jawapan yang gagal</summary><div id="gagal"></div></details></section></div>
+        <div class="lajur"><section class="bhg"><h2>Apa agent belajar</h2><div id="ajar" class="susun"></div></section><section class="kotak" id="citarasa"></section></div></div>
+    </div>
+    <div class="skrin" id="s-data" hidden>
+      <div><h1>Data</h1><p class="lembut">Disemak setiap jam. Jabatan melapor apa yang lama atau kurang.</p></div>
+      <div class="grid"><div class="lajur"><section class="bhg"><h2>Laporan jabatan</h2><ul class="garisan" id="dataLapor"></ul></section>
+          <section class="bhg"><h2>Keadaan setiap industri</h2><div class="legenda" id="legenda"></div><div id="industri"></div></section></div>
+        <div class="lajur"><section class="bhg"><h2>Isyarat daripada pengguna</h2><p class="hint2" id="papanStatus" role="status">Memuatkan data...</p><table class="jadual" id="kpis"></table>
+            <details><summary>Apa yang ditanya</summary><div class="gulung"><table class="jadual" id="corakJenis"></table></div><p class="hint2">Bilangan dan topik 7 hari sahaja. Ayat dan nama pengguna tidak dipaparkan.</p><table class="jadual" id="unans"></table></details>
+            <details><summary>Skill yang hidup</summary><p class="hint2" id="skillStatus"></p><div class="gulung"><table class="jadual" id="skillJadual"></table></div></details>
+            <details><summary>Data daripada pengguna</summary><p class="hint2" id="belajarStatus"></p><div class="gulung"><table class="jadual" id="belajarJadual"></table></div></details></section>
+          <section class="kotak"><h3>Kos Claude bulan ini</h3><strong id="costNum">Belum ada</strong><div class="meter"><span id="costBar" style="width:0%"></span></div><p class="hint2" id="costSub"></p>
+            <details id="keselamatan"><summary>Keselamatan</summary><div class="gulung"><table class="jadual" id="secRules"></table></div><p class="hint2">Bilangan sahaja; IP dan emel tidak disimpan.</p></details>
+            <details id="akaun"><summary>Akaun, kod dan sandaran</summary><p id="admOff" class="hint2">Belum disambung ke pangkalan akaun. Jalankan pelayan dengan --akaun-db.</p>
+      <div id="admOn" class="susun" hidden><p id="admSum"></p><div class="adm"><button type="button" id="admStop" class="bahaya"></button><button type="button" id="admInvite"></button><button type="button" id="admWeb"></button><button type="button" id="admBelajar"></button><button type="button" id="admMalam"></button></div>
+        <h3>Kod jemputan</h3><div class="adm"><input id="admLabel" placeholder="nama kumpulan, contoh beta-1" maxlength="40" aria-label="Nama kumpulan kod"><input id="admCount" type="number" min="1" max="100" value="50" aria-label="Bilangan kod"><button type="button" id="admGen">Jana kod</button></div>
+        <div id="admNew" hidden><p class="hint2">Salin sekarang. Kod dipaparkan sekali sahaja.</p><textarea id="admCodes" readonly aria-label="Kod baharu"></textarea></div>
+        <div class="gulung"><table class="jadual" id="admTable"></table></div><div class="adm"><input id="admCode" placeholder="satu kod" maxlength="20" aria-label="Kod untuk dibatalkan"><button type="button" id="admRevoke">Batalkan kod</button></div><p class="hint2" id="admMsg" role="status"></p>
+        <h3>Sandaran</h3><p class="hint2">Satu fail dengan semua akaun, perbualan, misi dan pembetulan. Ia disulitkan: MESSAGES_KEY diperlukan untuk membukanya, dan TOTP_KEY yang sama untuk akaun yang memakai 2FA. Simpan fail dan kunci di dua tempat berlainan.</p>
+        <div class="adm"><button type="button" class="utama" id="sandMuat">Muat turun sandaran</button></div>
+        <details><summary>Pulihkan daripada sandaran</summary><div class="susun"><p>Semua data sekarang diganti dengan isi fail. Apa yang dipadam atau diubah selepas tarikh sandaran kembali seperti dahulu, termasuk akaun, ruangan, catatan, kata laluan dan persetujuan. Semua pengguna perlu log masuk semula. Keadaan sekarang disimpan dahulu sebagai salinan selama 30 hari.</p><label>Fail sandaran<input type="file" id="sandFail" accept=".roumlab"></label><button type="button" class="bahaya" id="sandPulih">Pulihkan</button><div id="sandLama"></div></div></details>
+        <p class="hint2" id="sandMsg" role="status"></p></div></details></section></div></div>
+    </div>
+    <div class="skrin" id="s-sembang" hidden>
+      <h1>Sembang ujian</h1><div class="pilih" id="ujiPilih" role="group" aria-label="Paparan"><button type="button" aria-pressed="true" data-u="kini">Perbualan</button><button type="button" aria-pressed="false" data-u="lepas">Ujian lepas</button></div>
+      <p class="hint2" id="ujiStatus">Ujian di sini tidak dikira sebagai pengguna. Kosnya masuk bajet Claude.</p>
+      <div id="ujiLog"></div>
+      <div id="ujiLepas" class="susun" hidden><div class="pilih" id="ujiTapis"><button type="button" aria-pressed="true" data-t="">Semua</button><button type="button" aria-pressed="false" data-t="tak_kena">Tak kena</button><button type="button" aria-pressed="false" data-t="bagus">Bagus</button></div><div id="ujiSenarai"></div>
+        <div class="baris"><button type="button" id="ujiSalin">Salin senarai ini</button><button type="button" class="bahaya" id="ujiPadam">Padam semua ujian</button></div></div>
+      <form class="susun" id="ujiBorang"><label>Soalan ujian<textarea id="ujiTeks" rows="2" maxlength="2000" placeholder="Contoh: Kedai saya makin sunyi, macam mana ni?"></textarea></label><div class="baris"><button class="utama" type="submit" id="ujiHantar">Hantar</button><button type="button" id="ujiBaru">Perbualan baharu</button></div><div class="hint2" id="ujiMesej" role="alert"></div></form>
+    </div>
+  </main>
+  <nav id="nav" aria-label="Bahagian bilik kerja"><button type="button" data-b="hari" aria-current="page">Hari ini</button><button type="button" data-b="jabatan">Jabatan</button><button type="button" data-b="ujian">Ujian</button><button type="button" data-b="data">Data</button><button type="button" data-b="sembang">Sembang</button></nav>
+</div>
+<script>
+// ========== DATA YANG DISUNTIK (app/build_command_room.py) ==========
+const D = __DATA__;  // baris kos dan daftar industri
+const DEPTS = __DEPTS__;  // dokumen 12
+const PORTAL = __PORTAL__;  // arahan jabatan dan semakan automatik
+const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const DALAM_PELAYAN = /^https?:$/.test(location.protocol), LUAS = matchMedia('(min-width:900px)'), bersih = s => esc(s).replace(/`([^`]*)`/g, '$1');
+let BHG = 'hari', PAPAN = null, ADMIN = null, J = null, LAT = null, UJIAN = [], TAPIS = '', BILIK_UJI = '', TAPIS_ISU = 'semua', ISU = '', PROFIL = '', TAB = 'kerja', SAIZ = 20, latihJam = 0; const KINI = {};
+function api(path, body){
+  return fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+    .then(r => r.json().then(d => r.ok ? d : Promise.reject(Object.assign(new Error(d.error || 'Berlaku ralat.'), {status: r.status}))));
+}
+const ralat = e => e.status ? e.message : 'Tidak dapat menghubungi pelayan.';
+function salin(teks, btn){
+  const asal = btn.textContent, siap = t => { btn.textContent = t; setTimeout(() => { btn.textContent = asal; }, 1600); };
+  const lama = () => { const k = document.createElement('textarea'); k.value = teks; document.body.append(k); k.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} k.remove(); siap(ok ? 'Disalin' : 'Tidak dapat disalin'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(teks).then(() => siap('Disalin'), lama); else lama();
+}
+const fill = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)), defTeks = id => PORTAL.agent[id] ? '\n' + fill(PORTAL.arahanDefinisi, {definisi: PORTAL.agent[id]}) : '';
+const tarikh = s => new Date(/Z|[+]/.test(s) ? s : s.replace(' ', 'T') + 'Z'), hariMY = t => t.toLocaleDateString('sv-SE', {timeZone: 'Asia/Kuala_Lumpur'});
+const masa = s => { const t = tarikh(s), h = hariMY(t), j = t.toLocaleTimeString('en-GB', {timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit'}); return h === hariMY(new Date()) ? j : h.slice(8) + '/' + h.slice(5, 7) + ', ' + j; };
+const RUPA_JAB = {CEO: '#8A5A00', CTO: '#4A5AA8', 'Compliance dan Risk': '#7D4A00', Finance: '#1C6480', Legal: '#6B5B2E', 'Marketing dan Research': '#B0138A', Security: '#A0305A', Product: '#5B2A9E', 'Customer Support': '#2F7A5A', HR: '#9B4A2F', Accounting: '#3D6E9A'};
+const robot = (n, s = 36) => '<svg class="robot" style="color:' + (RUPA_JAB[n] || '#5B2A9E') + ';width:' + s + 'px;height:' + s + 'px" aria-hidden="true"><use href="#robot"></use></svg>', robotB = n => '<button type="button" class="robotB" data-profil="' + esc(n) + '" aria-label="Buka profil ' + esc(n) + '">' + robot(n) + '</button>';
+const besarkan = s => s.charAt(0).toUpperCase() + s.slice(1), kepala = (...a) => '<thead><tr>' + a.map(x => '<th>' + x + '</th>').join('') + '</tr></thead>', baris = (...a) => '<tr>' + a.map(x => '<td>' + x + '</td>').join('') + '</tr>', jadualIsi = (k, b, kosong) => b.length ? k + '<tbody>' + b.join('') + '</tbody>' : '<tbody><tr><td>' + kosong + '</td></tr></tbody>';
+
+// ========== RUPA DAN MENU ==========
+function rupa(m, simpan){ document.documentElement.dataset.rupa = m ? 'malam' : 'cerah'; $('rupa').textContent = m ? 'Rupa cerah' : 'Rupa malam'; if (simpan) try { localStorage.setItem('cr-rupa', m ? 'malam' : 'cerah'); } catch (e) {} }
+{ let p = null; try { p = localStorage.getItem('cr-rupa'); } catch (e) {} rupa(p ? p === 'malam' : matchMedia('(prefers-color-scheme:dark)').matches); }
+$('rupa').onclick = () => rupa(document.documentElement.dataset.rupa !== 'malam', true);
+$('keluar').onclick = () => api('/api/admin/keluar', {}).then(() => location.reload()).catch(() => {});
+function buka(b){
+  BHG = b; for (const s of ['hari', 'jabatan', 'profil', 'ujian', 'data', 'sembang']) $('s-' + s).hidden = s !== b;
+  $('nav').querySelectorAll('button').forEach(y => y.dataset.b === (b === 'profil' ? 'jabatan' : b) ? y.setAttribute('aria-current', 'page') : y.removeAttribute('aria-current')); $('isi').scrollTop = 0;
+  if (b === 'ujian') muatLatih(); if (b === 'sembang') muatUji();
+}
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) { buka(b.dataset.b); if (['hari', 'jabatan', 'data'].includes(b.dataset.b)) muatJabatan(); } };
+$('isi').addEventListener('click', e => { const b = e.target.closest('[data-profil]'); if (b) bukaProfil(b.dataset.profil); });
+
+// ========== JABATAN: satu rekod, dipaparkan mengikut tempat ==========
+const STATUS = {buka: 'Terbuka', perlu_faz: 'Menunggu Faz', diluluskan: 'Diluluskan', ditolak: 'Ditolak', selesai: 'Selesai'}, terbuka = i => ['buka', 'perlu_faz', 'diluluskan'].includes(i.status);
+const butangIsu = i => '<div class="baris" data-isu="' + esc(i.id) + '">' + (i.status === 'perlu_faz' ? '<button type="button" class="utama" data-putus="setuju">Setuju</button><button type="button" data-putus="tolak">Tolak</button><button type="button" class="teks" data-putus="palsu">Bukan masalah</button>' :
+  (i.arahan ? '<button type="button" class="utama" data-arahan>Salin arahan</button>' : '') + (i.status === 'diluluskan' ? '<button type="button" data-putus="selesai">Sudah siap</button>' : '') + (i.status === 'buka' && i.jenis !== 'kecemasan' ? '<button type="button" data-putus="selesai">Selesai</button><button type="button" class="teks" data-putus="palsu">Bukan masalah</button>' : '') + (i.batal ? '<button type="button" class="teks" data-putus="batal">' + (i.jenis === 'kecemasan' ? 'Batalkan tindakan' : i.jenis === 'pengajaran' ? 'Undurkan' : 'Batalkan') + '</button>' : '')) + '</div>';
+const benang = i => '<div><h2>' + esc(i.tajuk) + '</h2><p class="lembut">Dipegang ' + esc(i.jabatan) + ', dibuka ' + masa(i.dibuka) + '. ' + STATUS[i.status] + (i.tahap === 'kritikal' ? ', <span class="amaran">kritikal</span>' : '') + '.</p></div>' +
+  i.mesej.map(m => '<div class="kata">' + robotB(m.jabatan) + '<div><div class="jajar"><b>' + esc(m.jabatan) + '</b><span class="lembut">' + masa(m.at) + '</span></div><p>' + esc(m.teks) + '</p></div></div>').join('') + (i.status === 'perlu_faz' ? '<div class="kotak"><p><b>Perlu Faz:</b> ' + esc(i.tanya) + '</p>' + butangIsu(i) + '</div>' : butangIsu(i));
+function renderIsu(){
+  const T = {semua: ['Semua', () => true], perlu: ['Perlu Faz', i => i.status === 'perlu_faz' || i.status === 'buka' && i.tahap === 'kritikal'], selesai: ['Selesai', i => !terbuka(i)]};
+  $('tapis').innerHTML = Object.entries(T).map(([k, v]) => '<button type="button" data-tapis="' + k + '" aria-pressed="' + (k === TAPIS_ISU) + '">' + v[0] + '</button>').join('');
+  const a = J.isu.filter(T[TAPIS_ISU][1]); if (LUAS.matches && !a.some(i => i.id === ISU)) ISU = a.length ? a[0].id : '';
+  $('senaraiIsu').innerHTML = a.length ? a.map(i => '<button type="button" class="isuB" data-buka="' + esc(i.id) + '" aria-expanded="' + (i.id === ISU) + '">' + robot(i.jabatan) + '<div><b>' + esc(i.tajuk) + '</b><span>' + esc(i.jabatan) + '. ' + STATUS[i.status] + ', ' + masa(i.dikemas) + '</span></div></button>' + (i.id === ISU && !LUAS.matches ? '<div class="benang">' + benang(i) + '</div>' : '')).join('') : '<p class="hint2">' + (TAPIS_ISU === 'semua' ? 'Tiada masalah. Jabatan hanya bercakap bila ada sesuatu yang perlu.' : 'Tiada apa di sini.') + '</p>';
+  const i = a.find(y => y.id === ISU); $('benangKanan').hidden = !(LUAS.matches && i); $('benangKanan').innerHTML = LUAS.matches && i ? benang(i) : '';
+}
+LUAS.addEventListener('change', () => J && renderIsu());
+function renderJabatan(d){
+  J = d; const perlu = d.isu.filter(i => i.status === 'perlu_faz' || i.status === 'buka' && i.tahap === 'kritikal'), kerja = d.isu.filter(i => i.status === 'diluluskan'), jam = d.jadual[0];
+  $('fazBar').textContent = perlu.length ? perlu.length + ' perkara perlukan awak' : 'Tiada apa yang menunggu awak'; const n = $('nav').querySelector('[data-b=hari]'); n.innerHTML = 'Hari ini' + (perlu.length ? '<b>' + perlu.length + '</b>' : '');
+  $('semakan').textContent = (jam.at ? 'Semakan terakhir ' + masa(jam.at) + (jam.ok ? '.' : ', gagal: ' + jam.nota + '.') : 'Semakan setiap jam belum bermula.') + (d.isu.some(i => i.status === 'buka' && i.tahap === 'kritikal') ? ' Ada kecemasan yang belum selesai.' : ' Tiada kecemasan.');
+  $('perlu').innerHTML = perlu.map(i => '<li>' + robotB(i.jabatan) + '<div><b>' + esc(i.jabatan) + '</b><p' + (i.tahap === 'kritikal' ? ' class="amaran"' : '') + '>' + esc(i.tanya || i.tajuk) + '</p><p class="lembut">' + esc(i.mesej.length ? i.mesej[i.jenis === 'pengajaran' ? 1 : 0].teks : '') + '</p>' + butangIsu(i) + '<div><button type="button" class="teks" data-lihat="' + esc(i.id) + '">Lihat perbualan</button></div></div></li>').join('');
+  $('kerjaBhg').hidden = !kerja.length; $('kerja').innerHTML = kerja.map(i => '<li>' + robotB(i.jabatan) + '<div><b>' + esc(i.tajuk) + '</b><p class="lembut">Diluluskan ' + masa(i.dikemas) + '</p>' + butangIsu(i) + '</div></li>').join('');
+  $('pagi').innerHTML = [['Rosak', d.pagi.rosak], ['Berubah', d.pagi.berubah], ['Perlu perhatian', d.pagi.perhatian]].map(x => '<p><b>' + x[0] + ':</b> ' + esc(x[1]) + '</p>').join('') + '<p class="hint2">' + (d.pagi_at ? 'Disediakan ' + masa(d.pagi_at) + '.' : 'Belum ada laporan pagi; ini keadaan 24 jam terakhir.') + '</p>';
+  $('jadual').innerHTML = d.jadual.map(x => '<div class="jajar"><span>' + esc(x.nama) + '</span><span class="' + (x.ok === false ? 'amaran' : 'lembut') + '">' + (x.at ? masa(x.at) + (x.ok ? ', siap' : ', gagal') : 'belum lagi') + '</span></div>').join('') + '<p class="hint2">' + (d.emel ? 'Emel kepada awak hanya untuk kecemasan.' : 'Emel kecemasan belum disambung.') + '</p>';
+  const k = d.detector; $('detector').innerHTML = [['Soalan', k.soalan], ['Keywords', k.keywords], ['Keypoint', k.keypoint], ['Jawapan', k.jawapan], ['Masalah', k.masalah]].map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+  $('detectorNota').textContent = k.palsu + ' kali berbunyi tanpa sebab, ' + k.terlepas + ' kali skill diabaikan. Tekan "Bukan masalah" bila detector silap.';
+  $('semuaJabatan').innerHTML = DEPTS.map(y => '<button type="button" data-profil="' + esc(y.name) + '">' + robot(y.name, 40) + esc(y.name) + '</button>').join('');
+  const data = d.isu.filter(i => terbuka(i) && ['Marketing dan Research', 'Finance', 'Legal', 'Accounting'].includes(i.jabatan)); $('dataLapor').innerHTML = data.length ? data.map(i => '<li>' + robotB(i.jabatan) + '<div><b>' + esc(i.tajuk) + '</b><p class="lembut">' + esc(i.mesej[0] ? i.mesej[0].teks : '') + '</p><div><button type="button" class="teks" data-lihat="' + esc(i.id) + '">Lihat perbualan</button></div></div></li>').join('') : '<li><div>Tiada laporan sekarang.</div></li>';
+  renderIsu(); if (PROFIL && BHG === 'profil') renderProfil();
+}
+function muatJabatan(){ if (!DALAM_PELAYAN) { $('fazBar').textContent = 'Fail ini dibuka tanpa pelayan, jadi belum ada data.'; return Promise.resolve(); } return api('/api/admin/jabatan').then(renderJabatan).catch(e => { $('fazBar').textContent = 'Data tidak dapat dibaca'; $('hariMesej').textContent = ralat(e); }); }
+$('tapis').onclick = e => { const b = e.target.closest('button'); if (b) { TAPIS_ISU = b.dataset.tapis; renderIsu(); } };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const kotak = b.closest('[data-isu]'), i = kotak && J && J.isu.find(y => y.id === kotak.dataset.isu);
+  if (b.dataset.buka) { ISU = ISU === b.dataset.buka && !LUAS.matches ? '' : b.dataset.buka; return renderIsu(); }
+  if (b.dataset.lihat) { TAPIS_ISU = 'semua'; ISU = b.dataset.lihat; buka('jabatan'); renderIsu(); const x = document.querySelector('[data-buka="' + ISU + '"]'); if (x) x.scrollIntoView({block: 'start'}); return; }
+  if (!i) return; if ('arahan' in b.dataset) return salin(i.arahan, b); if (!b.dataset.putus) return;
+  kotak.querySelectorAll('button').forEach(y => { y.disabled = true; }); $('hariMesej').textContent = $('isuMesej').textContent = '';
+  api('/api/admin/jabatan/putus', {id: i.id, keputusan: b.dataset.putus}).then(d => { renderJabatan(d); if (BHG === 'ujian') muatLatih(); if (i.jenis === 'kecemasan') loadAdmin(); }).catch(y => { $('hariMesej').textContent = $('isuMesej').textContent = ralat(y); muatJabatan(); });
+});
+$('salinSemua').onclick = () => salin(J.isu.filter(i => i.arahan).map(i => i.arahan).join('\n\n---\n\n'), $('salinSemua'));
+
+// ========== PROFIL JABATAN ==========
+function bukaProfil(n){ PROFIL = n; TAB = 'kerja'; buka('profil'); renderProfil(); }
+function renderProfil(){
+  const d = DEPTS.find(y => y.name === PROFIL); if (!d || !J) return; const p = J.profil[PROFIL], isu = J.isu.filter(i => i.jabatan === PROFIL || i.mesej.some(m => m.jabatan === PROFIL)), perlu = isu.filter(i => i.jabatan === PROFIL && i.status === 'perlu_faz').length, aktif = isu.filter(terbuka).length;
+  const satu = (i, ket) => '<li><div><b>' + esc(i.tajuk) + '</b><p class="lembut">' + esc(ket) + '</p><div><button type="button" class="teks" data-lihat="' + esc(i.id) + '">Lihat perbualan</button></div></div></li>', akhir = i => i.mesej.length ? i.mesej[i.mesej.length - 1].teks : '';
+  const ISI = {kerja: ['Kerja', isu.filter(terbuka).map(i => satu(i, STATUS[i.status] + ', ' + masa(i.dikemas))), 'Tiada kerja sekarang.'], dibaiki: ['Dibaiki', isu.filter(i => i.status === 'selesai').map(i => satu(i, akhir(i))), 'Belum ada yang dibaiki.'],
+    disimpan: ['Disimpan', p.disimpan.map(y => '<li><div><b>' + esc(y.teks) + '</b><p class="lembut">' + {dipakai: 'Pengajaran yang dipakai', tidak_membantu: 'Dicuba, tidak membantu', diundur: 'Diundurkan'}[y.status] + ', ' + masa(y.at) + '</p></div></li>'), 'Belum ada pengajaran.'],
+    folder: ['Folder', p.folder.map(f => '<li><div><b>' + esc(f.tajuk) + '</b><p class="lembut">' + esc([f.butir, masa(f.at)].filter(Boolean).join(', ')) + '</p><div class="baris"><button type="button" data-fail="' + esc(f.jenis + ':' + f.id) + '">Muat turun</button></div></div></li>'), 'Folder ini masih kosong.']};
+  $('s-profil').innerHTML = '<div><button type="button" class="teks" id="balik">Kembali ke Jabatan</button><div class="kata" style="align-items:center;gap:16px">' + robot(PROFIL, 72) + '<div><h1>' + esc(PROFIL) + '</h1><p>' + bersih(d.ringkas) + '</p><p class="' + (perlu ? 'amaran' : 'lembut') + '">' + (perlu ? perlu + ' perkara perlukan awak' : aktif ? 'Ada ' + aktif + ' kerja terbuka' : 'Tenang') + '</p></div></div></div>' +
+    '<div class="grid"><div class="lajur"><div class="pilih" id="tab" role="group" aria-label="Bahagian profil">' + Object.entries(ISI).map(([k, v]) => '<button type="button" data-tab="' + k + '" aria-pressed="' + (k === TAB) + '">' + v[0] + '</button>').join('') + '</div><p class="hint2" id="profilMesej" role="alert"></p>' + (ISI[TAB][1].length ? '<ul class="garisan">' + ISI[TAB][1].join('') + '</ul>' : '<p class="hint2">' + ISI[TAB][2] + '</p>') + '</div>' +
+    '<div class="lajur"><section class="bhg"><h2>Skill saya</h2>' + (p.skill.length ? '<table class="jadual">' + kepala('Skill', 'Hidup, 7 hari') + '<tbody>' + p.skill.map(s => baris('<b>' + esc(besarkan(s[0])) + '</b><br><span class="lembut">' + esc(s[1]) + '</span>', s[2])).join('') + '</tbody></table>' : '<p class="hint2">Jabatan ini membuat kerja dalaman sahaja, jadi ia tiada skill untuk menjawab pengguna.</p>') + '</section>' +
+    '<section class="bhg"><h2>Untuk pengguna</h2><p>' + (p.masuk ? '<b>Masuk, 7 hari:</b> ' + esc(p.masuk) : 'Tiada isyarat pengguna untuk jabatan ini.') + '</p></section>' +
+    '<section class="kotak"><details><summary>Tentang jabatan ini</summary><div class="susun"><p>' + bersih(d.peranan) + '</p><h3>Tugas sekarang</h3><ul class="plain">' + d.fasa1.map(y => '<li>' + bersih(y) + '</li>').join('') + '</ul><p><b>Had:</b> ' + bersih(d.had) + '</p><div class="baris"><button type="button" id="copyDept">Salin arahan jabatan</button></div></div></details></section></div></div>';
+  $('balik').onclick = () => { buka('jabatan'); }; $('tab').onclick = e => { const b = e.target.closest('button'); if (b) { TAB = b.dataset.tab; renderProfil(); } };
+  $('copyDept').onclick = () => salin(fill(PORTAL.arahanJabatan, {jabatan: d.name, indeks: PORTAL.indeks[d.id]}) + defTeks(d.id), $('copyDept'));
+}
+$('s-profil').addEventListener('click', e => {
+  const b = e.target.closest('[data-fail]'); if (!b) return; const [jenis, id] = b.dataset.fail.split(':');
+  api('/api/admin/jabatan/laporan?jenis=' + jenis + '&id=' + encodeURIComponent(id) + '&jabatan=' + encodeURIComponent(PROFIL)).then(d => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d.teks], {type: 'text/plain'})); a.download = 'laporan-' + jenis + '-' + PROFIL.toLowerCase().replace(/ /g, '-') + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }).catch(y => { $('profilMesej').textContent = ralat(y); });
+});
+
+// ========== UJIAN AUTOMATIK ==========
+const nombor = n => Number(n).toLocaleString('en-US');
+function muatLatih(){ clearTimeout(latihJam); if (!DALAM_PELAYAN) return; api('/api/admin/latih?n=' + SAIZ).then(renderLatih).catch(e => { $('latihMesej').textContent = ralat(e); }); }
+function renderLatih(d){
+  LAT = d; const r = d.pusingan, m = d.matang, t = d.pengajaran.find(x => x.status === 'menunggu') || d.pengajaran.find(x => x.status === 'dipakai') || d.pengajaran[0];
+  $('matang').innerHTML = '<div class="jajar"><h3>Kematangan agent</h3><b>Tahap ' + m.tahap + ' daripada ' + m.jumlah + '</b></div><div class="tahap" role="img" aria-label="Tahap ' + m.tahap + ' daripada ' + m.jumlah + '">' + Array.from({length: m.jumlah}, (_, i) => '<i class="' + (i < m.tahap ? 'on' : '') + '"></i>').join('') + '</div><p><b>' + esc(m.nama) + '.</b> ' + (m.perlu ? 'Untuk naik ke ' + esc(m.seterusnya) + ': ' + esc(m.perlu) + '.' : 'Ini tahap tertinggi. Ia turun semula jika mutu jatuh.') + '</p>';
+  $('saiz').innerHTML = [20, 100].map(n => '<button type="button" data-n="' + n + '" aria-pressed="' + (n === SAIZ) + '">' + nombor(n) + '</button>').join('');
+  $('hasil').innerHTML = r && r.siap ? '<div class="jajar" style="justify-content:flex-start;align-items:baseline"><span class="besar">' + nombor(r.lulus) + '</span><span>daripada ' + nombor(r.siap) + ' jawapan lulus</span></div><div class="bar" role="img" aria-label="' + Math.round(r.lulus / r.siap * 100) + ' peratus lulus"><i style="width:' + r.lulus / r.siap * 100 + '%"></i></div>' +
+    '<p class="lembut">' + (d.ini ? esc(d.buat) + ', ' + nombor(r.siap) + ' daripada ' + nombor(r.n) + '.' : 'Bermula ' + masa(r.mula) + ', oleh ' + esc(r.oleh) + '.') + ' Kos USD ' + r.kos_usd + ', had USD ' + d.had[r.n] + '. ' + esc(r.nota) + '</p>' : '<p class="lembut">' + (d.ini ? 'Bermula...' : 'Belum pernah dijalankan. Had kos USD ' + d.had[SAIZ] + '.') + '</p>';
+  $('latihButang').innerHTML = d.jalan ? '<button type="button" data-henti>Berhenti</button>' : '<button type="button" class="utama" data-mula' + (d.boleh ? '' : ' disabled') + '>Uji ' + nombor(SAIZ) + ' soalan</button>' + (SAIZ === 20 && r && r.siap >= 10 ? '<button type="button" data-mula data-ulang' + (d.boleh ? '' : ' disabled') + '>Ulang soalan sama</button>' : ''); if (!d.boleh) $('latihMesej').textContent = 'Claude belum disambung atau AI sedang dihentikan, jadi ujian belum boleh dijalankan.'; else if (/^Claude belum/.test($('latihMesej').textContent)) $('latihMesej').textContent = '';
+  $('puncaBhg').hidden = !d.punca.length; $('punca').innerHTML = d.punca.map(p => '<li>' + robotB(p.jabatan) + '<div style="gap:0"><span>' + esc(p.teks) + '</span><span class="lembut">' + esc(p.jabatan) + '</span></div><b>' + p.n + '</b></li>').join('');
+  if (!$('gagalBhg').open || !d.jalan) $('gagal').innerHTML = d.gagal.map(g => '<div class="kad"><div class="soalan">' + esc(g.soalan) + '</div><div class="jawapan">' + esc(g.jawapan) + '</div><p class="lembut"><b>' + esc(g.punca) + '.</b> ' + esc(g.sebab) + '</p></div>').join('');
+  const isu = t && J && J.isu.find(i => i.rujuk === t.id), S = {menunggu: 'Tiada jawapan lain yang merosot. Menunggu awak.', dipakai: 'Sedang dipakai agent.', ditolak: 'Ditolak.', diundur: 'Diundurkan.', tidak_membantu: 'Dicuba, tetapi tidak cukup membantu. Agent tidak berubah.'};
+  $('ajar').innerHTML = t ? '<p>' + esc(t.teks) + '</p><p class="lembut">Punca: ' + esc(t.sebab.toLowerCase()) + '. ' + S[t.status] + '</p><div class="dua"><div class="kotak"><b class="lembut">Sebelum: ' + t.dulu + ' / ' + t.jumlah + '</b>' + (t.contoh.dulu ? '<div class="potong">' + esc(t.contoh.dulu) + '</div>' : '') + '</div><div class="kotak kini"><b>Selepas: ' + t.kini + ' / ' + t.jumlah + '</b>' + (t.contoh.kini ? '<div class="potong">' + esc(t.contoh.kini) + '</div>' : '') + '</div></div>' + (t.contoh.soalan ? '<p class="lembut">Soalan: ' + esc(t.contoh.soalan) + '</p>' : '') + (isu ? butangIsu(isu) : '') : '<p class="hint2">Belum ada pengajaran. Selepas satu ujian, punca yang berulang dijadikan pengajaran dan diuji semula sebelum awak memutuskan.</p>';
+  const c = d.contoh; $('citarasa').innerHTML = '<h3>Ajar penyemak citarasa awak</h3><p>' + Math.min(c.ditanda, c.sasaran) + ' daripada ' + c.sasaran + ' contoh sudah ditanda.</p>' + (c.satu ? '<details' + (window.CONTOH_BUKA ? ' open' : '') + '><summary>Tanda contoh seterusnya</summary><div class="susun"><p><b>Soalan:</b> ' + esc(c.satu.soalan) + '</p><p class="potong">' + esc(c.satu.jawapan) + '</p><div class="baris"><button type="button" class="utama" data-tanda="bagus">Bagus</button><button type="button" data-tanda="tak_kena">Tak kena</button></div></div></details>' : '<p class="hint2">Contoh muncul selepas ujian pertama.</p>');
+  clearTimeout(latihJam); if (d.jalan && BHG === 'ujian') latihJam = setTimeout(muatLatih, 3000); else if (J && d.pengajaran.some(x => x.status === 'menunggu' && !J.isu.some(i => i.rujuk === x.id))) muatJabatan().then(() => LAT && !window.ULANG && (window.ULANG = 1, renderLatih(LAT)));
+}
+$('s-ujian').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const gagal = y => { $('latihMesej').textContent = ralat(y); };
+  if (b.dataset.n) { SAIZ = +b.dataset.n; $('latihMesej').textContent = ''; return muatLatih(); }
+  if ('mula' in b.dataset) { b.disabled = true; window.ULANG = 0; $('latihMesej').textContent = ''; return api('/api/admin/latih', {n: SAIZ, ulang: 'ulang' in b.dataset}).then(renderLatih, gagal); }
+  if ('henti' in b.dataset) return api('/api/admin/latih', {henti: true, n: SAIZ}).then(d => { renderLatih(d); $('latihMesej').textContent = 'Berhenti selepas soalan ini siap.'; }, gagal);
+  if (b.dataset.tanda) { window.CONTOH_BUKA = 1; const c = LAT.contoh.satu; return api('/api/admin/latih/tanda', {run: c.run, n: c.n, tanda: b.dataset.tanda}).then(muatLatih, gagal); }
+});
+
+// ========== DATA ==========
+const JENIS = ['Bersumber', 'Anggaran', 'Lapuk', 'Tiada data']; $('legenda').innerHTML = JENIS.map((s, i) => '<span><i style="background:var(--s' + i + ')"></i>' + s + '</span>').join('');
+$('industri').innerHTML = D.kumpulan.map(([k, nama, ahli]) => {
+  const r = D.kbrows.filter(y => ahli.concat(k).includes(y.industri)), n = JENIS.map(s => r.filter(y => y.status === s).length), perlu = r.filter(y => y.status === 'Tiada data' || y.status === 'Lapuk');
+  return '<details><summary style="display:block;color:inherit;font-weight:500;padding:8px 0">' + '<span class="jajar"><span>' + esc(nama) + '</span><span class="lembut">' + (r.length ? r.length + ' baris' : 'belum ada data') + '</span></span><span class="bar" style="margin-top:6px" role="img" aria-label="' + JENIS.map((s, i) => s + ' ' + n[i]).join(', ') + '">' + (r.length ? n.slice(0, 3).map(x => '<i style="width:' + x / r.length * 100 + '%"></i>').join('') : '') + '</span></summary>' +
+    (perlu.length ? '<ul class="plain">' + perlu.slice(0, 12).map(y => '<li>' + esc(y.item) + ' <span class="lembut">(' + esc(y.status) + ')</span></li>').join('') + '</ul>' + (perlu.length > 12 ? '<p class="hint2">12 daripada ' + perlu.length + ' yang perlu dikaji.</p>' : '') : '<p class="hint2">' + (r.length ? 'Tiada baris lama atau kosong.' : 'Belum ada satu pun baris kos.') + '</p>') + '</details>';
+}).join('');
+function renderPapan(m){
+  PAPAN = m; const akhir = m.tarikh.length - 1, jumlah = a => a.reduce((p, q) => p + q, 0);
+  $('papanStatus').textContent = 'Data sebenar daripada pangkalan akaun. ' + (m.model ? 'Claude sudah disambung.' : 'Claude belum disambung, jadi belum ada soalan pengguna yang dijawab.');
+  $('kpis').innerHTML = '<tbody>' + [['Akaun disahkan / had beta', ADMIN ? ADMIN.users.verified + ' / ' + ADMIN.users.cap : 'Belum ada'], ['Pengguna dapat jawapan hari ini', m.aktif[akhir]], ['Pengguna dapat jawapan 7 hari', m.aktif_unik], ['Soalan hari ini', m.soalan[akhir]], ['Soalan 7 hari', jumlah(m.soalan)], ['Soalan tiada data, 7 hari', m.tak_terjawab_jumlah]].map(x => baris(x[0], '<b>' + esc(x[1]) + '</b>')).join('') + '</tbody>';
+  $('corakJenis').innerHTML = jadualIsi(kepala('Jenis soalan', 'Ditanya', 'Dibaiki', 'Tidak membantu'), m.corak.jenis.map(r => baris(esc(r.nama), r.ditanya, r.dibaiki, r.tidak_membantu)), 'Belum ada soalan pengguna.');
+  $('unans').innerHTML = jadualIsi(kepala('Tiada data tentang', 'Kali'), m.tak_terjawab.map(r => baris(esc(r[0]), r[1])), 'Tiada soalan yang tidak terjawab.');
+  const sk = m.skill, bl = m.belajar; $('skillStatus').textContent = sk.jawapan ? sk.jawapan + ' jawapan, ' + sk.tiada + ' tanpa skill. Alert: agent hidupkan ' + sk.alert.hidup + ', abaikan ' + sk.alert.abai + ', tanya balik ' + sk.alert.tanya + '.' : 'Belum ada jawapan direkod.';
+  $('skillJadual').innerHTML = jadualIsi(kepala('Skill', 'Kod', 'Agent'), sk.guna.map(r => baris('<b>' + esc(besarkan(r[0])) + '</b><br><span class="lembut">' + esc(r[1]) + '</span>', r[2], r[3])), 'Belum ada.');
+  $('belajarStatus').textContent = (bl.hidup ? 'Hidup.' : 'Dimatikan sehingga peguam setuju.') + ' Laporan pengguna, belum disahkan. Satu baris hanya muncul selepas ' + bl.min + ' pengguna berbeza; ' + bl.menunggu + ' kumpulan masih menunggu.';
+  $('belajarJadual').innerHTML = jadualIsi(kepala('Perkara', 'Tempat', 'Nilai tengah', 'Pengguna'), bl.siap.map(r => baris(esc(r.jenis) + '<br><b>' + esc(r.barang) + '</b>', esc(r.tempat) + '<br><span class="lembut">' + esc(r.suku) + '</span>', r.tengah ? 'RM' + esc(r.tengah) + ' ' + esc(r.unit) + '<br><span class="lembut">RM' + esc(r.dari) + ' hingga RM' + esc(r.hingga) + '</span>' : 'Bilangan sahaja', r.pengguna)), 'Belum ada data yang cukup pengguna.');
+  $('secRules').innerHTML = jadualIsi(kepala('Isyarat', 'Hari ini', '7 hari', ''), m.keselamatan.map(r => baris(esc(r.nama), esc(r.hari_ini), esc(r.minggu), r.amaran ? '<span class="amaran">Semak</span>' : 'Biasa')), 'Tiada.');
+}
+function renderAdmin(p){
+  ADMIN = p; const c = p.cost; $('admOff').hidden = true; $('admOn').hidden = false; $('costNum').textContent = 'USD ' + c.month_usd; $('costBar').style.width = Math.min(100, c.budget_percent) + '%'; $('costSub').textContent = c.budget_percent + '% daripada bajet USD ' + c.budget_usd;
+  $('admSum').textContent = 'Akaun: ' + p.users.total + ' (disahkan ' + p.users.verified + ' daripada had ' + p.users.cap + '). Kos hari ini: USD ' + c.today_usd + ', bulan ini: USD ' + c.month_usd + ', termasuk ujian awak.';
+  if (p.claude) $('admSum').textContent += ' Claude sejak pelayan bermula: ' + p.claude.berjaya + ' berjaya, ' + p.claude.gagal + ' gagal' + (p.claude.ralat ? ' (' + p.claude.ralat + ')' : '') + '.';
+  if (p.emel) $('admSum').textContent += ' Emel sejak pelayan bermula: ' + p.emel.dihantar + ' dihantar, ' + p.emel.gagal + ' gagal' + (p.emel.ralat ? ' (' + p.emel.ralat + ')' : '') + '.';
+  $('admStop').textContent = p.switches.stop_ai ? 'AI dihentikan. Hidupkan semula' : 'Henti kecemasan AI'; $('admInvite').textContent = p.switches.invite_code_required ? 'Kod jemputan: wajib. Matikan' : 'Kod jemputan: tidak wajib. Hidupkan'; $('admWeb').textContent = p.switches.web_search ? 'Carian internet agent: hidup. Matikan' : 'Carian internet agent: mati. Hidupkan'; $('admBelajar').textContent = p.switches.learning ? 'Belajar daripada pengguna: hidup. Matikan' : 'Belajar daripada pengguna: mati. Hidupkan';
+  $('admMalam').textContent = p.switches.no_night_test ? 'Ujian malam: mati. Hidupkan' : 'Ujian malam: hidup. Matikan'; $('admTable').innerHTML = '<thead><tr><th>Kumpulan</th><th>Status</th><th>Bilangan</th><th></th></tr></thead><tbody>' + p.codes.map(r => '<tr><td>' + esc(r.label) + '</td><td>' + esc({active: 'aktif', used: 'dipakai', revoked: 'dibatalkan'}[r.status] || r.status) + '</td><td>' + r.count + '</td><td>' + (r.status === 'active' ? '<button type="button" data-batch="' + esc(r.label) + '">Batalkan semua</button>' : '') + '</td></tr>').join('') + '</tbody>';
+}
+function loadAdmin(){ return fetch('/api/admin/panel').then(r => r.ok ? r.json() : Promise.reject()).then(renderAdmin).catch(()=>{}); }
+function admPost(path, body){
+  $('admMsg').textContent = '';
+  return fetch(path, {method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)})
+    .then(r => r.json().then(d => r.ok ? d : Promise.reject(d.error)))
+    .then(d => loadAdmin().then(() => d))
+    .catch(e => { $('admMsg').textContent = typeof e === 'string' ? e : 'Tidak dapat menghubungi pelayan.'; return null; });
+}
+$('admStop').onclick = () => { const on = !ADMIN.switches.stop_ai; if (confirm(on ? 'Hentikan semua panggilan AI sekarang?' : 'Hidupkan semula panggilan AI?')) admPost('/api/admin/switches', {name:'stop_ai', on}); };
+$('admWeb').onclick = () => admPost('/api/admin/switches', {name:'web_search', on: !ADMIN.switches.web_search});
+$('admBelajar').onclick = () => { const on = !ADMIN.switches.learning; if (!on || confirm('Peguam sudah menyemak Dasar Privasi dan persetujuan bagi ciri ini? Hidupkan hanya jika sudah.')) admPost('/api/admin/switches', {name:'learning', on}).then(() => muatPapan()); };
+$('admMalam').onclick = () => admPost('/api/admin/switches', {name:'no_night_test', on: !ADMIN.switches.no_night_test});
+$('admInvite').onclick = () => admPost('/api/admin/switches', {name:'invite_code_required', on: !ADMIN.switches.invite_code_required});
+$('admGen').onclick = () => admPost('/api/admin/codes', {label: $('admLabel').value, count: Number($('admCount').value)})
+  .then(d => { if (d){ $('admNew').hidden = false; $('admCodes').value = d.codes.join('\n'); } });
+$('admRevoke').onclick = () => admPost('/api/admin/codes/revoke', {code: $('admCode').value})
+  .then(d => { if (d) $('admMsg').textContent = d.revoked ? 'Kod dibatalkan.' : 'Kod tidak dijumpai atau sudah dipakai.'; });
+$('admTable').onclick = e => { const label = e.target.getAttribute('data-batch');
+  if (label && confirm('Batalkan semua kod aktif dalam ' + label + '?')) admPost('/api/admin/codes/revoke', {label}); };
+function ambilSandaran(b, salinan){ b.disabled = true; $('sandMsg').textContent = 'Menyediakan sandaran...';
+  fetch('/api/admin/sandaran' + (salinan ? '?salinan=' + encodeURIComponent(salinan) : '')).then(r => r.ok ? r.blob().then(d => [d, (/filename="([^"]+)"/.exec(r.headers.get('Content-Disposition')) || [])[1]]) : r.json().then(d => Promise.reject(Object.assign(new Error(d.error), {status: r.status}))))
+    .then(([d, nama]) => { const a = document.createElement('a'); a.href = URL.createObjectURL(d); a.download = nama || 'sandaran.roumlab'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); $('sandMsg').textContent = 'Sandaran dimuat turun: ' + a.download + '.'; })
+    .catch(e => { $('sandMsg').textContent = ralat(e); }).then(() => { b.disabled = false; }); }
+$('sandMuat').onclick = () => ambilSandaran($('sandMuat'));
+$('sandLama').onclick = e => { const b = e.target.closest('button'); if (b) ambilSandaran(b, b.dataset.s); };
+function muatSalinan(){ api('/api/admin/sandaran?salinan=senarai').then(d => { $('sandLama').innerHTML = d.salinan.length ? '<h3>Salinan sebelum pemulihan lepas</h3><div class="baris">' + d.salinan.map(n => '<button type="button" data-s="' + esc(n) + '">' + esc(n.slice(20, 22) + '/' + n.slice(18, 20) + ', ' + n.slice(23, 25) + ':' + n.slice(25, 27)) + '</button>').join('') + '</div>' : ''; }).catch(() => {}); }
+$('sandPulih').onclick = () => { const f = $('sandFail').files[0], b = $('sandPulih'); if (!f) { $('sandMsg').textContent = 'Pilih fail sandaran dahulu.'; return; } if (!confirm('Ganti SEMUA data sekarang dengan ' + f.name + '?')) return; b.disabled = true; $('sandMsg').textContent = 'Sedang memulihkan...';
+  fetch('/api/admin/sandaran/pulih', {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: f}).then(r => r.json().then(d => r.ok ? d : Promise.reject(Object.assign(new Error(d.error), {status: r.status}))))
+    .then(d => { $('sandFail').value = ''; $('sandMsg').textContent = 'Dipulihkan daripada sandaran ' + new Date(d.dibuat.replace(' ', 'T').replace(/Z?$/, 'Z')).toLocaleString('en-GB', {timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'short', timeStyle: 'short'}) + '. Semua sesi pengguna ditamatkan.'; muatPapan(); muatSalinan(); }).catch(e => { $('sandMsg').textContent = ralat(e); }).then(() => { b.disabled = false; }); };
+
+function muatPapan(){ if (!DALAM_PELAYAN) return; return loadAdmin().then(() => api('/api/admin/papan')).then(renderPapan).catch(() => { $('papanStatus').textContent = 'Belum ada data. Pangkalan akaun belum disambung.'; }).then(muatJabatan); }
+
+// ========== SEMBANG UJIAN ==========
+const isiAyat = b => b.k === 'catatan' ? b.label + ': ' + b.v : b.k === 'lama' ? 'Angka lama tidak dipakai: ' + b.item + ', ' + b.f.value : (b.k === 'tiada' ? 'Tiada data: ' : '') + b.t.replace(/\{(\d)\}/g, (m, i) => b.a[i]);
+const NAMPAK = ['cara', 'cadangan', 'kiraan', 'semak', 'web'];
+function kadUji(u){
+  const angka = u.figures.map(f => '<li>' + (f.item ? esc(f.item) + ': ' : '') + '<b>' + esc(f.value) + '</b><br><span class="lembut">' + esc([f.status_label, f.source, f.data_year_month ? 'data setakat ' + f.data_year_month : 'tarikh data tiada'].join(', ')) + '</span></li>').join('');
+  const nota = u.work.filter(b => NAMPAK.includes(b.k)).map(b => '<div>' + (b.k === 'web' && /^https:\/\//.test(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(isiAyat(b)) + '</a>' : esc(isiAyat(b))) + '</div>').join(''), kerja = u.work.filter(b => !NAMPAK.includes(b.k)).map(b => '<li>' + esc(isiAyat(b)) + '</li>').join('');
+  const lipat = (tajuk, isi) => isi ? '<details><summary>' + tajuk + '</summary><ul class="plain">' + isi + '</ul></details>' : '';
+  return '<div class="kad" data-uji="' + esc(u.id) + '"><div class="soalan">' + esc(u.soalan) + '</div><span class="cara">' + esc(u.cara) + (u.pratonton ? ', pratonton tanpa Claude' : '') + '</span>' +
+    '<div class="jawapan">' + esc(u.text) + '</div>' + (nota ? '<div class="lembut">' + nota + '</div>' : '') + (u.industri.length ? '<div class="lembut">Industri: ' + esc(u.industri.join(', ')) + '</div>' : '') +
+    '<div>' + lipat('Angka dan sumber (' + u.figures.length + ')', angka) + lipat('Langkah kerja', kerja) + lipat('Tiada data (' + u.gaps.length + ')', u.gaps.map(g => '<li>' + esc(g) + '</li>').join('')) + '</div>' +
+    '<div class="lembut">' + (u.pratonton ? 'Tiada token digunakan.' : esc((u.model || 'Tiada model') + ', ' + u.tokens_in + ' token masuk, ' + u.tokens_out + ' token keluar, USD ' + u.kos_usd)) + '</div>' + (u.disclaimer ? '<div class="lembut">' + esc(u.disclaimer) + '</div>' : '') +
+    '<div class="baris">' + [['bagus', 'Bagus'], ['tak_kena', 'Tak kena']].map(t => '<button type="button" data-tanda="' + t[0] + '" aria-pressed="' + (u.tanda === t[0]) + '" class="' + (u.tanda === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div>' +
+    '<label>Nota (pilihan)<input data-nota maxlength="500" value="' + esc(u.nota) + '"></label><div class="baris"><button type="button" data-simpan>Simpan nota</button><span class="hint2" data-mesej role="status"></span></div></div>';
+}
+function muatUji(){
+  if (!DALAM_PELAYAN) return;
+  api('/api/admin/uji' + (TAPIS ? '?tanda=' + TAPIS : '')).then(d => {
+    UJIAN = d.ujian; $('ujiStatus').textContent = 'Ujian di sini tidak dikira sebagai pengguna. ' + (d.model ? 'Kosnya masuk bajet Claude yang sama.' : 'Claude belum disambung, jadi awak nampak laluan dan data yang ditemui sahaja.');
+    $('ujiSenarai').innerHTML = UJIAN.length ? UJIAN.map(kadUji).join('') : '<p class="hint2">Belum ada ujian.</p>';
+  }).catch(e => { $('ujiStatus').textContent = ralat(e); });
+}
+
+$('ujiBorang').addEventListener('submit', e => {
+  e.preventDefault(); const teks = $('ujiTeks').value.trim(); if (!teks || $('ujiHantar').disabled) return;
+  pilihUji('kini'); $('ujiMesej').textContent = 'Sedang mencari...'; $('ujiHantar').disabled = true;
+  api('/api/admin/uji', {text: teks, room_id: BILIK_UJI}).then(u => { BILIK_UJI = u.room_id; KINI[u.id] = u; $('ujiMesej').textContent = ''; $('ujiTeks').value = ''; $('ujiLog').insertAdjacentHTML('beforeend', kadUji(u)); $('ujiLog').lastElementChild.scrollIntoView({block: 'start'}); muatUji(); if (ADMIN) loadAdmin(); })
+    .catch(e => { $('ujiMesej').textContent = ralat(e); }).finally(() => { $('ujiHantar').disabled = false; });
+});
+$('ujiTeks').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && LUAS.matches) { e.preventDefault(); $('ujiBorang').requestSubmit(); } };
+$('ujiBaru').onclick = () => { BILIK_UJI = ''; $('ujiLog').innerHTML = ''; pilihUji('kini'); $('ujiMesej').textContent = 'Perbualan baharu. Agent tidak membawa mesej tadi.'; $('ujiTeks').focus(); };
+const tekan = (kotak, b) => kotak.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === b));
+function pilihUji(u){ $('ujiLog').hidden = $('ujiBorang').hidden = u !== 'kini'; $('ujiLepas').hidden = u !== 'lepas'; tekan($('ujiPilih'), $('ujiPilih').querySelector('[data-u=' + u + ']')); }
+$('ujiPilih').onclick = e => { const b = e.target.closest('button'); if (b) pilihUji(b.dataset.u); };
+$('s-sembang').addEventListener('click', e => {
+  const kad = e.target.closest('[data-uji]'), b = e.target.closest('button'); if (!kad || !b) return; const id = kad.dataset.uji;
+  const kini = kad.querySelector('[data-tanda].on'), asal = kini ? kini.dataset.tanda : null, tanda = b.dataset.tanda ? (b.dataset.tanda === asal ? null : b.dataset.tanda) : asal, nota = kad.querySelector('[data-nota]').value;
+  api('/api/admin/uji/tanda', {id, tanda, nota}).then(() => {
+    document.querySelectorAll('[data-uji="' + id + '"]').forEach(k => { k.querySelectorAll('[data-tanda]').forEach(y => { const on = y.dataset.tanda === tanda; y.classList.toggle('on', on); y.setAttribute('aria-pressed', on); }); k.querySelector('[data-nota]').value = nota; });
+    [KINI[id], UJIAN.find(y => y.id === id)].forEach(y => y && Object.assign(y, {tanda, nota})); kad.querySelector('[data-mesej]').textContent = 'Disimpan.';
+  }).catch(y => { kad.querySelector('[data-mesej]').textContent = ralat(y); });
+});
+$('ujiTapis').onclick = e => { const b = e.target.closest('button'); if (!b) return; TAPIS = b.dataset.t; tekan($('ujiTapis'), b); muatUji(); };
+$('ujiSalin').onclick = () => salin(UJIAN.map(u => ['Soalan: ' + u.soalan, 'Jawapan: ' + u.text, 'Tanda: ' + ({bagus: 'Bagus', tak_kena: 'Tak kena'}[u.tanda] || 'belum'), 'Nota: ' + (u.nota || 'tiada')].join('\n')).join('\n\n') || 'Tiada ujian', $('ujiSalin'));
+$('ujiPadam').onclick = () => { if (confirm('Padam semua ujian, tanda dan nota? Ini tidak boleh dibuat asal.')) api('/api/admin/uji/padam', {semua: true}).then(() => { BILIK_UJI = ''; $('ujiLog').innerHTML = ''; muatUji(); }).catch(e => { $('ujiMesej').textContent = ralat(e); }); };
+
+buka('hari'); muatPapan(); setInterval(() => { if (!document.hidden && DALAM_PELAYAN && !document.querySelector('[data-isu] button:disabled')) muatJabatan(); }, 60000);  // bilik sentiasa terkini tanpa muat semula
+</script>
+</body>
+</html>

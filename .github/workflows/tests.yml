@@ -1,0 +1,25 @@
+name: Ujian
+
+# Menjalankan dua set ujian yang sama seperti dalam CLAUDE.md pada setiap push dan pull request.
+# Tiada rahsia, tiada deploy, tiada akses ke Project. Hanya semak bahawa ujian lulus.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ujian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang pustaka app
+        run: python3 -m pip install -r requirements.txt
+      - name: Ujian app
+        run: python3 -m unittest discover -s app/tests -t .
+      - name: Ujian kb-loader
+        run: python3 -m unittest discover -s kb-loader/tests

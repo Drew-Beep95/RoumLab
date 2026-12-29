@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Fon dihidang dari pelayan sendiri (tiada panggilan ke Google). Subset latin sudah meliputi Bahasa Melayu. */
+@font-face {
+  font-family: "Nunito Variable";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Fon robot (Faz 2026-12-27): Oxanium bagi semua teks apabila suis hidup, dan Pixelify Sans bagi nama RoumLab sahaja. */
+@font-face {
+  font-family: "Oxanium Variable";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pixelify Sans Variable";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Warna dikunci: dokumen 11 bahagian 7.1. Jangan tambah warna lain. */
+@theme {
+  --color-*: initial;
+  --color-atas: #ffffff; /* teks dan ikon di atas butang berwarna penuh */
+  --color-tinta: #2a1245;
+  --color-tinta2: #4a2a7a;
+  --color-ungu: #5b2a9e;
+  --color-lilac: #e6daf7;
+  --color-latar: #f7f2fb;
+  --color-nude: #cdb4c9;
+  --color-jambu: #f5c2df;
+  --color-magenta-lembut: #f08bc8;
+  --color-magenta: #b0138a;
+  --color-bahaya: #b0138a; /* magenta sebagai teks: lebih cerah dalam tema gelap */
+  --color-hantar: #5b2a9e; /* butang hantar */
+  --color-logo-a: #5b2a9e;
+  --color-logo-b: #b0138a;
+  --color-kaca: rgb(230 218 247 / 0.45);
+  --color-kaca-legap: rgb(239 231 249); /* kaca di atas latar, dikira legap supaya mesej di belakang kotak taip tidak menembusinya */
+  --font-sans: "Oxanium Variable", "Nunito Variable", system-ui, sans-serif;
+  --font-tajuk: "Oxanium Variable", "Nunito Variable", system-ui, sans-serif;
+  --font-nama: "Pixelify Sans Variable", "Oxanium Variable", system-ui, sans-serif;
+  --animate-kelip: kelip 3s ease-in-out infinite;
+  --animate-jatuh: jatuh 12s linear infinite;
+  --animate-muncul: muncul 0.2s ease-out both;
+  --animate-naik: naik 0.2s ease-out both;
+  --animate-geser: geser 0.2s ease-out both;
+  --animate-baris: baris 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  --animate-ombak: ombak 1.4s ease-in-out infinite;
+  --animate-luncur: luncur 0.24s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+
+@keyframes kelip { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+/* Jatuh 27dvh dan pudar di hujung, dengan dua kilauan di tengah jalan. */
+@keyframes jatuh { 0% { opacity: 0; transform: translate(0, -2rem) rotate(calc(var(--pusing) * -0.5)); } 12% { opacity: 1; } 30% { opacity: 0.45; } 45% { opacity: 1; } 65% { opacity: 0.5; } 100% { opacity: 0; transform: translate(var(--hanyut), 27dvh) rotate(var(--pusing)); } }
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes naik { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes geser { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes baris { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ombak { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+@keyframes luncur { from { transform: translateX(calc(var(--dari) * 100%)); } to { transform: none; } }
+
+@layer base {
+  html { background: var(--color-latar); color: var(--color-tinta); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  @media (min-width: 481px) { html { background: var(--color-lilac); } } /* di sisi lajur; pada telefon jalur Safari sama dengan latar */
+  body { margin: 0; }
+  button, a, summary, input[type="checkbox"], label { touch-action: manipulation; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  form:has([data-sekat]) button[type="submit"] { pointer-events: none; opacity: 0.6; } /* data peribadi dalam kotak taip (Faz 2026-12-27) */
+  :focus-visible { outline: 3px solid var(--color-ungu); outline-offset: 2px; }
+  h1:focus { outline: none; }
+}
+
+/* Kotak taip dan butang hantar: campuran warna logo (Faz 2026-12-27). Malam Ungu kekal satu warna. */
+/* Warna hiasan musim (hiasan.jsx), bukan teks. Di luar @theme kerana Tailwind membuang warna yang tiada kelas. */
+:root { --salji: #b7a3dd; --salji-timbun: #ffffff; --salji-bayang: #c9b8ea; }
+:root { --color-hias-kuning: #d9a02b; --color-hias-hijau: #6fa67a; --color-hias-biru: #3f63c8; --color-hias-merah: #d2435a; }
+/* Cahaya pudar di tengah skrin sembang, Malam Neon sahaja (Faz 2026-12-28). Hilang sebelum sampai ke bar atas dan bawah. */
+@utility cahaya {
+  isolation: isolate;
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--cahaya, none); }
+}
+:root { --kotak: linear-gradient(115deg, #ebe2fa, #f3e6f7 55%, #fbe3f0); --hantar: linear-gradient(45deg, var(--color-logo-a), var(--color-logo-b)); }
+@utility kotak { background: var(--kotak); }
+@utility hantar { background: var(--hantar); }
+/* Semasa salji, kotak taip separa telus supaya salji yang lalu di belakangnya nampak (Faz 2026-12-28). */
+[data-bersalji] [data-kotak] { opacity: 0.999; background: color-mix(in srgb, var(--color-latar) 45%, transparent); }
+.hiasan.berhenti svg { animation-play-state: paused; }
+
+@utility kaca { background-color: var(--color-kaca); }
+/* Kandungan memudar ke dalam latar di atas kotak taip dan bar bawah (Faz 2026-12-27). Bekasnya mesti ada kedudukan sendiri. */
+@utility pudar {
+  &::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: 2rem; pointer-events: none; background-image: linear-gradient(to top, var(--color-latar), transparent); }
+}
+
+/* Tema gelap "Malap" (Faz 2026-12-27, menggantikan ungu dan magenta gelap): mod cerah yang dimalapkan, dokumen 11 bahagian 7.1. Tidak dipakai semasa mencetak. */
+@media screen {
+  html[data-tema="gelap"] {
+    color-scheme: dark;
+    --color-tinta: #f4f0fa;
+    --color-tinta2: #c8bfd8;
+    --color-ungu: #cdbbf0;
+    --color-lilac: #3d384a;
+    --color-latar: #2d2937;
+    --color-nude: #6a6280;
+    --color-jambu: #54434f;
+    --color-magenta-lembut: #cdbbf0;
+    --color-magenta: #cdbbf0;
+    --color-atas: #2d2937;
+    --color-hantar: #cdbbf0;
+    --color-bahaya: #f3b3d3;
+    --color-logo-a: #a992dc;
+    --color-logo-b: #ddb3d6;
+    --color-kaca: rgb(61 56 74 / 0.6);
+    --color-kaca-legap: rgb(55 50 66);
+    --color-hias-kuning: #f2d59b;
+    --color-hias-hijau: #a9cfb1;
+    --color-hias-biru: #9db4f0;
+    --color-hias-merah: #f0a0ad;
+    --salji: #ffffff;
+    --salji-bayang: #b9a9dd;
+    --kotak: var(--color-kaca-legap);
+    --hantar: var(--color-hantar);
+  }
+  /* "Malam Neon" (Faz 2026-12-27): gelap, dengan campuran warna logo yang dipudarkan (Faz 2026-12-28). Nilai yang tidak ditulis di sini diwarisi daripada Malam Ungu. */
+  html[data-tema="gelap"][data-malam="neon"] {
+    --color-tinta: #f3eefb;
+    --color-tinta2: #c3b7d8;
+    --color-ungu: #c8b2f0;
+    --color-lilac: #2a2140;
+    --color-latar: #151020;
+    --color-nude: #54467a;
+    --color-jambu: #44283f;
+    --color-magenta-lembut: #e5a3cb;
+    --color-magenta: #e5a3cb;
+    --color-atas: #151020;
+    --color-bahaya: #f5b0d3;
+    --color-logo-a: #a98be6;
+    --color-logo-b: #e58fc4;
+    --color-kaca: rgb(42 33 64 / 0.6);
+    --color-kaca-legap: rgb(33 26 50);
+    --kotak: linear-gradient(115deg, #2b2147, #33213f 55%, #40223a);
+    --cahaya: radial-gradient(60% 32% at 28% 42%, rgb(140 100 225 / 0.2), transparent), radial-gradient(60% 32% at 76% 60%, rgb(225 110 175 / 0.15), transparent);
+    --hantar: linear-gradient(45deg, var(--color-logo-a), var(--color-logo-b));
+  }
+  html[data-tema="gelap"] .hiasan { --color-nude: #b9a9dd; --color-jambu: #e0a5c4; } /* hiasan musim nampak jelas dalam mod gelap (Faz 2026-12-28) */
+  html[data-tema="gelap"] dialog::backdrop { background: rgb(18 15 25 / 0.6); }
+}
+/* Suis Fon robot mati: Nunito seperti dahulu. */
+html[data-fon="biasa"] { --font-sans: "Nunito Variable", system-ui, sans-serif; --font-tajuk: "Nunito Variable", system-ui, sans-serif; }
+
+/* Ikon pixel robot (web/src/pixel.jsx): badan, bayang, visor, mata, kertas, lipatan. Robot profil menukar badan dan bayangnya sahaja. */
+:root { --px-a: #5b2a9e; --px-b: #3f1b73; --px-v: #f7f2fb; --px-e: #b0138a; --px-w: #e6daf7; --px-s: #cdb4c9; --px-k: #5b2a9e; --px-m: #f08bc8; }
+[data-robot="jambu"] { --px-a: #b0138a; --px-b: #7a0d60; }
+[data-robot="biru"] { --px-a: #2c7d96; --px-b: #1c5668; }
+[data-robot="kuning"] { --px-a: #a8690f; --px-b: #774909; }
+@media screen {
+  html[data-tema="gelap"] { --px-a: #cdbbf0; --px-b: #9c86cb; --px-v: #2d2937; --px-e: #f3b3d3; --px-w: #f4f0fa; --px-s: #c8bfd8; --px-k: #2d2937; --px-m: #f3b3d3; }
+  html[data-tema="gelap"] [data-robot="jambu"] { --px-a: #f3b3d3; --px-b: #c87fa5; }
+  html[data-tema="gelap"] [data-robot="biru"] { --px-a: #a9d8e8; --px-b: #6fa6b8; }
+  html[data-tema="gelap"] [data-robot="kuning"] { --px-a: #f2d59b; --px-b: #c2a263; }
+}
+/* Saiz teks: ukuran teks dan jarak ialah rem, jadi satu nilai membesarkan semuanya. */
+html[data-saiz="besar"] { font-size: 115%; }
+html[data-saiz="terbesar"] { font-size: 130%; }
+
+dialog::backdrop { background: rgb(42 18 69 / 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

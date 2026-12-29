@@ -1,0 +1,3 @@
+# Pustaka luar untuk aplikasi (dokumen 8 bahagian 5.8b: versi dikunci, setiap pustaka baharu dicatat dalam log dokumen 14).
+# Pemuat KB ada senarai sendiri dalam kb-loader/requirements.txt.
+cryptography==50.0.1

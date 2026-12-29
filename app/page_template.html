@@ -1,0 +1,46 @@
+<title>Carian KB Dalaman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Susun atur: satu lajur kerja; kotak carian di atas, rekod data di bawah, log soalan tak terjawab di hujung. Alat dalaman, warna neutral kerana jenama belum dipilih. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --fg:#17212b; --muted:#566574; --line:#d5dce3; --accent:#1d5b78; --accent-fg:#ffffff;
+  --ok:#1b6b3a; --ok-bg:#e3f3ea; --warn:#8a5a00; --warn-bg:#fbf0d6; --bad:#a32a2a; --bad-bg:#f9e1e1; --chip:#e6ecf1;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --surface:#18212b; --fg:#e6ecf1; --muted:#9aabba; --line:#2b3948; --accent:#6bb6d6; --accent-fg:#0b1a22;
+  --ok:#7fd3a0; --ok-bg:#16301f; --warn:#f0c46a; --warn-bg:#33270c; --bad:#f19a9a; --bad-bg:#3a1a1a; --chip:#223140; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --surface:#18212b; --fg:#e6ecf1; --muted:#9aabba; --line:#2b3948; --accent:#6bb6d6; --accent-fg:#0b1a22;
+  --ok:#7fd3a0; --ok-bg:#16301f; --warn:#f0c46a; --warn-bg:#33270c; --bad:#f19a9a; --bad-bg:#3a1a1a; --chip:#223140; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px;min-width:0}
+h1{font-size:1.45rem;line-height:1.2;margin:0;text-wrap:balance;font-weight:600}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.note{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+__ENGINE_CSS__
+</style>
+<div class="wrap">
+  <header>
+    <h1>Carian KB</h1>
+    <p class="sub">Prototaip dalaman. Carian kata kunci ke atas 12 bahagian KB dalam dokumen 10. Tiada model AI dan tiada API.</p>
+    <p class="note" id="asof"></p>
+    <p class="note" id="disclaimer">Maklumat penyelidikan sahaja, bukan nasihat kewangan, pelaburan, undang-undang atau cukai. Angka ialah anggaran berdasarkan sumber yang dinyatakan; sila sahkan sebelum membuat keputusan.</p>
+  </header>
+  <form id="f">
+    <input id="q" type="search" placeholder="Contoh: berapa modal buka kedai makan" autocomplete="off" aria-label="Soalan">
+    <button type="submit">Cari</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div id="out" class="wrap" style="gap:12px"></div>
+  <section class="log" id="log" hidden>
+    <h3>Soalan tak terjawab (sesi ini sahaja)</h3>
+    <ul id="loglist"></ul>
+  </section>
+</div>
+<script>
+__ENGINE_JS__
+initEngine();
+</script>
