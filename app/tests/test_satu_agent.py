@@ -18,8 +18,8 @@ def kerja(*nombor):
 class TestAlat(unittest.TestCase):
     def test_untung_rugi_dan_baki_duit(self):
         k, guna = kerja(5, 3, 300, 200, 400, 250)
-        r = guna("rancang_tunai", modal=400, belanja_permulaan=250, bulan=3, **ASAS)
-        biasa, lemah = r["hasil"]["keadaan_biasa"], r["hasil"]["keadaan_lemah"]
+        r = guna("kira_untung", modal=400, belanja_permulaan=250, bulan=3, **ASAS)
+        biasa, lemah = r["tunai"]["hasil"]["keadaan_biasa"], r["tunai"]["hasil"]["keadaan_lemah"]
         self.assertEqual((biasa["jualan_sebulan"], biasa["tolak_kos_jualan"], biasa["untung_kasar"], biasa["tolak_perbelanjaan"], biasa["keputusan_sebulan"]), ("1500.00", "900.00", "600.00", "200.00", "UNTUNG RM400.00"))
         self.assertEqual((biasa["baki_duit_selepas_belanja_permulaan"], biasa["baki_duit_hujung_bulan"]), ("150.00", ["550.00", "950.00", "1350.00"]))
         self.assertEqual(lemah["keputusan_sebulan"], "UNTUNG RM220.00")  # 210 unit
@@ -30,13 +30,13 @@ class TestAlat(unittest.TestCase):
     def test_untung_bersih_tidak_ditulis_tanpa_kos_tetap(self):
         """Ujian Faz 2026-12-27: "Untung bersih: RM600 sebelum perbelanjaan tetap" sebenarnya untung kasar."""
         k, guna = kerja(5, 3, 300, 200, 400)
-        r = guna("rancang_tunai", harga=5, kos_seunit=3, unit_sebulan=300)
-        self.assertEqual((r["hasil"]["keadaan_biasa"]["untung_kasar"], r["hasil"]["keadaan_biasa"]["keputusan_sebulan"]), ("600.00", kuasa.BERSIH_TIADA))
+        r = guna("kira_untung", bulan=3, harga=5, kos_seunit=3, unit_sebulan=300)
+        self.assertEqual((r["tunai"]["hasil"]["keadaan_biasa"]["untung_kasar"], r["tunai"]["hasil"]["keadaan_biasa"]["keputusan_sebulan"]), ("600.00", kuasa.BERSIH_TIADA))
         self.assertIn(kuasa.AUDIT_BERSIH, k.audit("", "Untung bersih: RM600 sebelum perbelanjaan tetap"))
         self.assertNotIn(kuasa.AUDIT_BERSIH, k.audit("", "Untung kasar: RM600.\nUntung bersih: belum boleh dikira."))
-        guna("rancang_tunai", modal=400, **ASAS)
+        guna("kira_untung", bulan=3, modal=400, **ASAS)
         self.assertNotIn(kuasa.AUDIT_BERSIH, k.audit("", "Untung bersih: RM400"))
-        self.assertEqual(guna("rancang_tunai", harga=5, kos_seunit=3, unit_sebulan=300, kos_tetap_sebulan=0)["hasil"]["keadaan_biasa"]["keputusan_sebulan"], "UNTUNG RM600.00")
+        self.assertEqual(guna("kira_untung", bulan=3, harga=5, kos_seunit=3, unit_sebulan=300, kos_tetap_sebulan=0)["tunai"]["hasil"]["keadaan_biasa"]["keputusan_sebulan"], "UNTUNG RM600.00")
 
     def test_angka_cukup_tidak_perlu_cari(self):
         for q in ("Buatkan penyata untung rugi nasi lemak, harga RM5, kos RM3, 300 bungkus sebulan", "Kira untung: jual RM5, kos RM3, 20 bungkus sehari"):
@@ -46,22 +46,41 @@ class TestAlat(unittest.TestCase):
 
     def test_duit_habis_dan_had_tiga_bulan(self):
         _, guna = kerja(5, 6, 300, 200, 400, 500)
-        r = guna("rancang_tunai", harga=5, kos_seunit=6, unit_sebulan=300, modal=400)
-        self.assertEqual(r["hasil"]["keadaan_biasa"]["keputusan_sebulan"], "RUGI RM300.00")
-        self.assertEqual(r["hasil"]["keadaan_biasa"]["amaran"], "Duit habis dalam bulan ke-2")
-        self.assertEqual(guna("rancang_tunai", harga=5, kos_seunit=6, unit_sebulan=300, modal=400, belanja_permulaan=500)["hasil"]["keadaan_biasa"]["amaran"], "Duit tidak cukup sebelum mula")
-        self.assertIn("ralat", guna("rancang_tunai", bulan=12, **ASAS))
-        self.assertIn("77", guna("rancang_tunai", harga=77, kos_seunit=3, unit_sebulan=300)["ralat"] + " 77")
-        self.assertIn("nilai tiada asal", guna("rancang_tunai", harga=77, kos_seunit=6, unit_sebulan=300)["ralat"])
+        r = guna("kira_untung", bulan=3, harga=5, kos_seunit=6, unit_sebulan=300, modal=400)
+        self.assertEqual(r["tunai"]["hasil"]["keadaan_biasa"]["keputusan_sebulan"], "RUGI RM300.00")
+        self.assertEqual(r["tunai"]["hasil"]["keadaan_biasa"]["amaran"], "Duit habis dalam bulan ke-2")
+        self.assertEqual(guna("kira_untung", bulan=3, harga=5, kos_seunit=6, unit_sebulan=300, modal=400, belanja_permulaan=500)["tunai"]["hasil"]["keadaan_biasa"]["amaran"], "Duit tidak cukup sebelum mula")
+        self.assertIn("ralat", guna("kira_untung", bulan=12, **ASAS))
+        self.assertIn("77", guna("kira_untung", bulan=3, harga=77, kos_seunit=3, unit_sebulan=300)["ralat"] + " 77")
+        self.assertIn("nilai tiada asal", guna("kira_untung", bulan=3, harga=77, kos_seunit=6, unit_sebulan=300)["ralat"])
 
     def test_bagaimana_kalau_menyusun_ikut_kesan(self):
         _, guna = kerja(5, 3, 300, 200)
-        r = guna("bagaimana_kalau", perubahan=[{"faktor": "harga", "peratus": -20}], **ASAS)
+        r = guna("kira_untung", perubahan=[{"faktor": "harga", "peratus": -20}], **ASAS)["perubahan"]
         self.assertEqual(r["sekarang"], "UNTUNG RM400.00 sebulan")
         self.assertEqual([x["perubahan"] for x in r["paling_mengubah_dahulu"]], ["Harga turun 10%", "Kos seunit naik 10%", "Jualan turun 10%", "Kos tetap naik 10%"])
         self.assertEqual(r["paling_mengubah_dahulu"][0]["jadi"], "UNTUNG RM250.00 sebulan")
         self.assertEqual((r["jika_perubahan_ini_berlaku"], r["harga_paling_rendah_supaya_tidak_rugi_rm"], r["jualan_paling_sedikit_sebulan_supaya_tidak_rugi"]), ("UNTUNG RM100.00 sebulan", "3.67", 100))
-        self.assertIn("ralat", guna("bagaimana_kalau", perubahan=[{"faktor": "cuaca", "peratus": 5}], **ASAS))
+        self.assertIn("ralat", guna("kira_untung", perubahan=[{"faktor": "cuaca", "peratus": 5}], **ASAS))
+
+    def test_satu_panggilan_memberi_semua(self):
+        """Faz 2026-12-28: tiga alat untung menjadi satu; bahagian tambahan keluar hanya jika diminta."""
+        _, guna = kerja(5, 3, 300, 200, 400)
+        self.assertEqual(set(guna("kira_untung", **ASAS)), {"hasil"})
+        self.assertEqual(set(guna("kira_untung", bulan=3, uji_risiko=True, modal=400, **ASAS)), {"hasil", "tunai", "perubahan"})
+        tanpa = guna("kira_untung", bulan=3, harga=5, kos_seunit=3, unit_sebulan=300)
+        self.assertNotIn("keadaan_biasa", tanpa["hasil"][0])  # untung sebulan tidak bercanggah dengan penyata tanpa kos tetap
+
+    def test_alat_ikut_jenis_soalan(self):
+        nama = lambda soalan, cara="auto": {a["name"] for a in kuasa.ikut_soalan(kuasa.alat(ROWS), soalan, cara)}
+        asas = {"cari_data", "data_kawasan", "kira", "kira_untung", "web_search"}
+        self.assertEqual(nama("Buatkan caption kek"), asas)
+        self.assertEqual(nama("Saya ada RM400, cukup ke?"), asas | {"semak_modal"})
+        self.assertEqual(nama("Beza nasi lemak dengan burger?"), asas | {"banding_modal"})
+        self.assertEqual(nama("Bandingkan modal nasi lemak dan burger"), asas | {"semak_modal", "banding_modal"})
+        self.assertIn("banding_modal", nama("nasi lemak, burger", "banding"))
+        for q in ("Bandingkan modal nasi lemak dengan nasi tomato", "beza modal", "compare capital", "difference in start-up cost", "modal burger lawan kek", "modal burger vs kek", "modal kek berbanding burger"):
+            self.assertIn("banding_modal", nama(q), q)
 
     def test_semak_modal(self):
         k, guna = kerja(400)
@@ -182,7 +201,7 @@ class TestJualan(Projek):
         self.assertTrue(r["text"].startswith("Kajian dahulu menunjukkan modal RM5,000."))  # angka daripada Hasil mempunyai asal
 
     def test_penyata_bertanda_belum_disemak(self):
-        r, _, m = self.tanya("Buatkan penyata: harga RM5, kos RM3, 300 bungkus sebulan, kos tetap RM200", balas(alat("rancang_tunai", **ASAS)), balas(teks("Untung bersih RM400 sebulan.")))
+        r, _, m = self.tanya("Buatkan penyata: harga RM5, kos RM3, 300 bungkus sebulan, kos tetap RM200", balas(alat("kira_untung", bulan=3, **ASAS)), balas(teks("Untung bersih RM400 sebulan.")))
         self.assertIn("ANGKA SUDAH DIBERI", m.badan[0]["messages"][-1]["content"] if isinstance(m.badan[0]["messages"][-1]["content"], str) else str(m.badan[0]["messages"]))
         self.assertTrue(r["text"].endswith("Anggaran untuk kegunaan sendiri, belum disemak akauntan."))
 

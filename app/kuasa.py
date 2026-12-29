@@ -145,7 +145,7 @@ Kata "laris", "ramai suka", "pasaran besar" atau "pesaing banyak" sebagai fakta 
 CARA BEKERJA
 1. Rancang sendiri apa yang perlu dicari. Panggil beberapa alat serentak dalam satu pusingan apabila carian itu tidak bergantung antara satu sama lain.
 2. Jika dia sudah memberi semua angka yang kiraan itu perlukan (contohnya harga, kos dan bilangan jualan), terus kira tanpa mencari data; jika perbandingan dengan pasaran berguna, tawarkan dalam satu ayat di hujung. Jika tidak, cari data pasaran dahulu, kemudian internet hanya bagi apa yang tiada, lama atau perlu disahkan. Berhenti mencari sebaik sahaja maklumat cukup untuk menjawab. Jika dia bertanya harga atau maklumat pasaran dan data tiada, cari sendiri di internet; jangan suruh dia mencarinya sebelum anda cuba.
-3. Buat semua kiraan dengan alat, jangan dalam kepala: kira_untung bagi untung seunit, rancang_tunai bagi untung rugi dan baki duit sehingga tiga bulan, bagaimana_kalau bagi mencari apa yang paling mengubah untung, semak_modal bagi menilai sama ada modalnya cukup, dan kira bagi yang lain.
+3. Buat semua kiraan dengan alat, jangan dalam kepala: kira_untung bagi untung (tambah bulan untuk penyata dan baki duit, atau uji_risiko untuk mencari apa yang paling mengubah untung), banding_modal bagi dua pilihan, semak_modal bagi modal cukup atau tidak, dan kira bagi yang lain.
 4. Kira hari dengan betul: satu hujung minggu ialah dua hari. Untung sebulan mesti menolak barang yang tidak terjual dan kos tetap seperti tapak atau sewa. Kira keadaan biasa dan keadaan lemah.
 5. Angka dalam DATA YANG SUDAH DISEMAK dan jawapan yang memakainya memang bersumber. Jangan kata ia tekaan atau tarik balik jawapan lama kecuali anda sudah menyemaknya semula dan jumpa silapnya. Bandingkan apa yang anda jumpa. Harga dari satu kawasan atau satu kedai ialah satu contoh: sebut begitu, dan jangan guna ia untuk mengatakan harga dia tinggi atau rendah. Bandingkan unit yang sama (sebungkus dengan sebungkus). Jika sumber bercanggah, katakan begitu.
 6. Apabila dia memberitahu jualan yang sudah berlaku, panggil catat_jualan dan bandingkan dengan rancangannya. Jika CATATAN JUALAN SEBENAR ada, guna purata sebenar itu, bukan andaian lama. HASIL PROJEK ialah kajian yang dia sudah simpan: sambung daripadanya, jangan ulang dari mula, dan beritahu jika maklumat baharu mengubahnya.
@@ -301,15 +301,19 @@ def alat(rows, internet=True, had=CARIAN_SEPERMINTAAN):
              "langkah": {"type": "array", "items": {"type": "object", "properties": {"nama": teks, "kira": dict(teks, description="Hanya + - * / dan kurungan, contoh: (harga - kos) * bungkus_sehari * 26"), "unit": teks}, "required": ["nama", "kira", "unit"]}}},
              "required": ["langkah"]}}]
     angka = {"type": "number"}
-    out.append({"name": "kira_untung", "description": "Kira untung atau rugi seunit, margin, unit untuk pulang modal, untung sebulan dan berapa lama modal bertahan. Wajib dipanggil sebelum menyebut untung atau rugi. "
+    out.append({"name": "kira_untung", "description": "Satu alat bagi semua soalan untung dan aliran duit. Sentiasa memberi untung atau rugi seunit, margin, unit untuk pulang modal dan untung sebulan. Wajib dipanggil sebelum menyebut untung atau rugi. "
+                "Isi bulan untuk penyata untung rugi dan baki duit. Isi perubahan, atau uji_risiko, untuk melihat perubahan mana yang paling menjejaskan untung. Satu panggilan boleh memberi ketiga-tiganya. "
                 "Harga dan kos mesti bagi barang yang sama; kos hanya mengandungi apa yang ada dalam barang yang dijual pada harga itu.",
                 "input_schema": {"type": "object", "properties": {
                     "produk_harga": dict(teks, description="Barang yang dijual pada harga ini, contoh: nasi lemak biasa"), "produk_kos": dict(teks, description="Barang yang kosnya dikira, contoh: nasi lemak biasa"),
                     "harga": dict(angka, description="Harga jual seunit (RM); harga rendah jika julat"), "harga_tinggi": dict(angka, description="Pilihan: hujung atas julat harga"), "kos_seunit": dict(angka, description="Kos berubah seunit (RM), termasuk pembungkusan dan yang terbuang"),
                     "kos_tetap_sebulan": dict(angka, description="Pilihan: sewa, gaji, utiliti (RM)"), "unit_sebulan": dict(angka, description="Pilihan: jualan keadaan biasa"), "unit_sebulan_lemah": dict(angka, description="Pilihan: jualan keadaan lemah"), "modal": dict(angka, description="Pilihan: modal dia (RM)"),
+                    "belanja_permulaan": dict(angka, description="Pilihan, bersama bulan: belanja sekali sahaja sebelum mula (RM), contohnya peralatan"),
+                    "bulan": {"type": "integer", "description": "1 hingga 3. Isi hanya jika dia meminta penyata, ramalan, aliran tunai atau baki duit; perlukan unit_sebulan"},
+                    "uji_risiko": {"type": "boolean", "description": "Benar bagi analisis atau risiko; perlukan unit_sebulan"},
+                    "perubahan": {"type": "array", "description": "Perubahan yang dia tanya, contohnya \"kalau harga naik RM1\"; perlukan unit_sebulan", "items": {"type": "object", "properties": {"faktor": {"type": "string", "enum": list(FAKTOR)}, "peratus": dict(angka, description="Contoh: -20 bagi turun 20%"), "beza": dict(angka, description="Ganti peratus: beza dalam RM atau unit, contoh 1 bagi harga naik RM1")}, "required": ["faktor"]}},
                     "andaian": {"type": "array", "items": {"type": "string", "enum": list(MEDAN_UNTUNG)}, "description": "Nama medan yang nilainya andaian anda, bukan daripada data, sumber, kiraan atau pengguna"}},
                     "required": ["produk_harga", "produk_kos", "harga", "kos_seunit"]}})
-    asas = out[-1]["input_schema"]["properties"]
     out.append({"name": "banding_modal", "description": "Bandingkan jumlah modal permulaan bagi dua atau tiga pilihan. Pulangan: jumlah yang dibundarkan, bezanya, barang yang menyebabkan beza itu, bahagian yang paling besar, dan sama ada bezanya cukup besar untuk menentukan pilihan. Nilai yang tiada asal direkod sebagai andaian anda.",
                 "input_schema": {"type": "object", "properties": {"pilihan": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "object", "properties": {
                     "nama": dict(teks, description="Contoh: nasi lemak"),
@@ -317,19 +321,23 @@ def alat(rows, internet=True, had=CARIAN_SEPERMINTAAN):
                         "label": teks, "jumlah": dict(angka, description="RM"), "kuantiti": dict(angka, description="Ganti jumlah: bilangan atau berat bagi satu pusingan"), "harga_seunit": dict(angka, description="Bersama kuantiti (RM)"), "unit": dict(teks, description="Unit kuantiti, contoh: kg")}, "required": ["label"]}}},
                     "required": ["nama", "barang"]}},
                     "unit_pusingan": {"type": "integer", "description": "Bilangan unit (bungkus, helai, biji) yang bahan pusingan pertama itu hasilkan, sama bagi setiap pilihan: %d melainkan dia menyebut bilangan lain. 0 jika bisnes itu tidak dikira ikut unit" % ASAS_UNIT}}, "required": ["pilihan", "unit_pusingan"]}})
-    kongsi = {k: asas[k] for k in ("harga", "kos_seunit", "kos_tetap_sebulan", "unit_sebulan", "unit_sebulan_lemah", "modal", "andaian")}
-    out.append({"name": "rancang_tunai", "description": "Penyata untung rugi ringkas dan baki duit bagi satu hingga tiga bulan, keadaan biasa dan lemah. Panggil apabila dia meminta penyata, ramalan, aliran tunai atau baki duit.",
-                "input_schema": {"type": "object", "properties": dict(kongsi, belanja_permulaan=dict(angka, description="Pilihan: belanja sekali sahaja sebelum mula (RM), contohnya peralatan"), bulan={"type": "integer", "description": "1 hingga 3"}), "required": ["harga", "kos_seunit", "unit_sebulan"]}})
-    out.append({"name": "bagaimana_kalau", "description": "Tunjukkan perubahan mana yang paling menjejaskan untung sebulan (harga, kos, jualan, kos tetap), dan had sebelum rugi. Panggil untuk analisis, risiko atau soalan \"bagaimana kalau\".",
-                "input_schema": {"type": "object", "properties": dict({k: kongsi[k] for k in ("harga", "kos_seunit", "kos_tetap_sebulan", "unit_sebulan", "andaian")}, perubahan={"type": "array", "description": "Pilihan: perubahan khusus yang dia tanya", "items": {"type": "object", "properties": {"faktor": {"type": "string", "enum": list(FAKTOR)}, "peratus": dict(angka, description="Contoh: -20 bagi turun 20%"), "beza": dict(angka, description="Ganti peratus: beza dalam RM atau unit, contoh 1 bagi harga naik RM1")}, "required": ["faktor"]}}), "required": ["harga", "kos_seunit", "unit_sebulan"]}})
     out.append({"name": "semak_modal", "description": "Nilai sama ada modal dia cukup bagi satu cara berniaga: risiko, boleh ditangani dan kesesuaian. Guna id_data baris modal daripada cari_data jika ada.",
                 "input_schema": {"type": "object", "properties": {"modal": dict(angka, description="Modal dia (RM), yang dia sendiri sebut"), "id_data": dict(teks, description="Contoh: d3"), "keperluan_min": dict(angka, description="Jika tiada id_data: modal minimum yang diperlukan (RM)"), "keperluan_maks": angka,
                                  "perlu_lesen": {"type": "boolean"}, "sukar_dipulihkan": {"type": "boolean", "description": "Benar jika duit itu sukar didapatkan semula, contohnya ubah suai kedai"}}, "required": ["modal"]}})
     return out + ([carian.alat(had)] if internet else [])
 
 
+# Alat modal dibuka mengikut jenis soalan (Faz 2026-12-28), supaya agent tidak memilih antara alat yang tidak berkaitan. Seluruh cerita pengguna dibaca, jadi soalan susulan tidak kehilangan alatnya.
+_ALAT_IKUT = {"banding_modal": re.compile(r"\b(?:\w*banding\w*|beza\w*|compar\w*|differen\w*|lawan|vs|versus|atau|or|antara|between|pilih\w*)\b", re.I),
+              "semak_modal": re.compile(r"\b(?:modal\w*|duit|bajet|budget|simpanan|capital|wang|money)\b|\bRM ?\d", re.I)}
+
+
+def ikut_soalan(senarai, cerita, cara):
+    return [a for a in senarai if a["name"] not in _ALAT_IKUT or (cara == "banding" and a["name"] == "banding_modal") or _ALAT_IKUT[a["name"]].search(cerita)]
+
+
 def _kata(teks):
-    return [w for w in re.findall(r"[a-z0-9]{2,}", str(teks).lower()) if w not in _HENTI]
+    return [w for w in re.findall(r"[a-z0-9]{2,}", str(teks or "").lower()) if w not in _HENTI]
 
 
 def _jenis_unit(teks):
@@ -586,6 +594,18 @@ class Kerja:
         return v
 
     def kira_untung(self, a):
+        """Satu alat untung dan aliran duit (Faz 2026-12-28). Kod memilih kiraan daripada medan yang diisi; formulanya tidak berubah."""
+        out = self._untung(a)
+        if a.get("bulan") is not None:
+            out["tunai"] = self._tunai(a)
+            if self.tiada_tetap:  # untung sebulan tanpa kos tetap tidak diberi di sebelah penyata yang berkata ia belum boleh dikira
+                for h in out["hasil"]:
+                    h.pop("keadaan_biasa", None), h.pop("keadaan_lemah", None)
+        if a.get("perubahan") or a.get("uji_risiko"):
+            out["perubahan"] = self._perubahan(a)
+        return out
+
+    def _untung(self, a):
         """Untung atau rugi dikira kod (`app/calc.py`), dan keputusannya dinyatakan dengan perkataan supaya model tidak perlu mentafsir tanda tolak."""
         v = self._ambil(a, ("harga", "kos_seunit"))
         rm = lambda x: str(abs(x).quantize(Decimal("0.01")))
@@ -617,8 +637,8 @@ class Kerja:
             self.untung.append((harga, kos))
         self.hasil |= catat
         self.catat(kerja.KIRA_ALAT)
-        beza_barang = set(_kata(a["produk_harga"])) ^ set(_kata(a["produk_kos"]))
-        return dict({"hasil": out}, **({"amaran": "Harga ialah bagi \"%s\" tetapi kos bagi \"%s\". Jika barangnya berbeza, keputusan ini tidak sah: samakan barangnya dan kira semula." % (a["produk_harga"], a["produk_kos"])} if beza_barang else {}))
+        beza_barang = set(_kata(a.get("produk_harga"))) ^ set(_kata(a.get("produk_kos")))
+        return dict({"hasil": out}, **({"amaran": "Harga ialah bagi \"%s\" tetapi kos bagi \"%s\". Jika barangnya berbeza, keputusan ini tidak sah: samakan barangnya dan kira semula." % (a.get("produk_harga"), a.get("produk_kos"))} if beza_barang else {}))
 
     def _lemah(self, v):
         """Jualan keadaan lemah: daripada model, atau 70% jualan biasa sebagai andaian yang dinyatakan."""
@@ -628,7 +648,7 @@ class Kerja:
             self.anggap.add(v["unit_sebulan_lemah"])
         return v["unit_sebulan_lemah"]
 
-    def rancang_tunai(self, a):
+    def _tunai(self, a):
         """Untung rugi ringkas dan baki duit bagi satu hingga tiga bulan, keadaan biasa dan lemah. Bukan penyata berkanun: tiada cukai, susut nilai atau hutang."""
         v = self._ambil(a, ("harga", "kos_seunit", "unit_sebulan"))
         lemah, bulan = self._lemah(v), int(a.get("bulan") or 3)
@@ -661,7 +681,7 @@ class Kerja:
         self.catat(kerja.KIRA_ALAT)
         return dict({"bulan": bulan, "hasil": out, "belum_dikira": "cukai, upah pemilik, hutang dan barang yang rosak, melainkan sudah masuk dalam kos"}, **({} if "modal" in v and not self.tiada_tetap else {"pesan": " ".join(([] if "modal" in v else ["Modal belum diketahui, jadi baki duit tidak dikira."]) + (["Baki duit ini belum menolak kos tetap; sebut begitu."] if "modal" in v else []) + (["Kos tetap belum diketahui: tanya dia."] if self.tiada_tetap else []))}))
 
-    def bagaimana_kalau(self, a):
+    def _perubahan(self, a):
         """Kesan setiap faktor kepada untung sebulan jika ia 10% lebih buruk, disusun daripada yang paling mengubah hasil; dan satu gabungan perubahan yang diminta."""
         v = self._ambil(a, ("harga", "kos_seunit", "unit_sebulan"))
         asas = {k: v.get(k, Decimal(0)) for k in FAKTOR}
@@ -823,7 +843,7 @@ class Kerja:
 
     def guna(self, nama, a):
         """Jalankan satu alat. Pulang (teks JSON, gagal). Ralat dihantar balik kepada model supaya ia boleh membetulkannya."""
-        fungsi = {"cari_data": self.cari_data, "data_kawasan": self.data_kawasan, "kira": self.kira, "kira_untung": self.kira_untung, "banding_modal": self.banding_modal, "rancang_tunai": self.rancang_tunai, "bagaimana_kalau": self.bagaimana_kalau, "semak_modal": self.semak_modal, "catat_jualan": self.catat_jualan, "catat_gambar": self.catat_gambar}.get(nama)
+        fungsi = {"cari_data": self.cari_data, "data_kawasan": self.data_kawasan, "kira": self.kira, "kira_untung": self.kira_untung, "banding_modal": self.banding_modal, "semak_modal": self.semak_modal, "catat_jualan": self.catat_jualan, "catat_gambar": self.catat_gambar}.get(nama)
         try:
             if fungsi is None or not isinstance(a, dict):
                 raise ValueError("alat tidak dikenali")
@@ -1119,7 +1139,7 @@ def jawab(minta, nama, soalan, sejarah, tentang, rows, now, harga, calls, maju=l
     k.asal |= set().union(*(_nilai(v) for _, v in lama))
     mesej.append({"role": "user", "content": "HARI INI: %s, %s (waktu Malaysia)\nTENTANG PENGGUNA (Titik mula saya yang dia isi, dan catatan sembang ini; jika soalan ini tentang barang lain, jangan sebut barang lama, dan jangan kata dia menyebutnya \"tadi\" atau menafikannya): %s\nDATA YANG SUDAH DISEMAK DALAM PERBUALAN INI: %s\n\nSOALAN:\n%s"
                   % (carian.HARI[hari.weekday()], carian._tarikh_melayu(hari), tentang + ("" if lalu == "tiada" else "\nRINGKASAN PERBUALAN LAMA (dia minta ia dipakai): " + lalu) + simpanan, "; ".join(t for t, _ in lama) or "tiada", soalan) + nota})
-    penuh = alat(rows, harga.web is not None, CARIAN_BIASA if jimat else CARIAN_SEPERMINTAAN) + [CATAT_ALAT] + ([CATAT_GAMBAR] if gambar else []) + ([kemahiran.SUIS] if cara != "ringkas" else [])
+    penuh = ikut_soalan(alat(rows, harga.web is not None, CARIAN_BIASA if jimat else CARIAN_SEPERMINTAAN), cerita, cara) + [CATAT_ALAT] + ([CATAT_GAMBAR] if gambar else []) + ([kemahiran.SUIS] if cara != "ringkas" else [])
     badan = {"system": PROMPT, "tools": [a for a in penuh if a["name"] in ("cari_data", "data_kawasan", "catat_jualan", "hidupkan_skill")] + [MULA_KERJA] if sembang else penuh, "messages": mesej, "cache_control": {"type": "ephemeral"}}
     if cara == "fikir":
         badan["usaha"] = "high"
@@ -1176,7 +1196,7 @@ def jawab(minta, nama, soalan, sejarah, tentang, rows, now, harga, calls, maju=l
                         teks += "\nSemua alat dibuka." + (CARIAN_HAD if jimat else "")
                     hasil.append(dict({"type": "tool_result", "tool_use_id": b["id"], "content": teks}, **({"is_error": True} if gagal else {})))
                 elif b.get("type") == "tool_use":
-                    maju({"cari_data": DATA, "data_kawasan": KAWASAN, "kira": KIRA, "kira_untung": KIRA, "banding_modal": KIRA, "rancang_tunai": KIRA, "bagaimana_kalau": KIRA, "semak_modal": KIRA, "catat_jualan": MENCATAT, "catat_gambar": LIHAT}.get(b.get("name"), FIKIR))
+                    maju({"cari_data": DATA, "data_kawasan": KAWASAN, "kira": KIRA, "kira_untung": KIRA, "banding_modal": KIRA, "semak_modal": KIRA, "catat_jualan": MENCATAT, "catat_gambar": LIHAT}.get(b.get("name"), FIKIR))
                     teks, gagal = k.guna(b.get("name"), b.get("input"))
                     hasil.append(dict({"type": "tool_result", "tool_use_id": b["id"], "content": teks}, **({"is_error": True} if gagal else {})))
             mesej.append({"role": "user", "content": hasil})

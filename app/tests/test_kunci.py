@@ -31,29 +31,29 @@ class TestKenal(unittest.TestCase):
 
 class TestTitikSemak(unittest.TestCase):
     def test_aliran_duit_mesti_dikira(self):
-        rancang = balas(alat("rancang_tunai", harga=5, kos_seunit=3, unit_sebulan=300, modal=350))
+        rancang = balas(alat("kira_untung", bulan=3, harga=5, kos_seunit=3, unit_sebulan=300, modal=350))
         r, m, _ = tanya(balas(teks("Saya belum kira. Nak saya kira?")), rancang, balas(teks("Untung kasar RM600 sebulan. Baki duit RM950 selepas bulan pertama dan RM2,150 selepas bulan ketiga, sebelum kos tetap.")), soalan=TUNAI)
         self.assertIn("RM950", r["text"])
-        self.assertIn("rancang_tunai", m.badan[1]["messages"][-1]["content"])
+        self.assertIn("kira_untung dengan bulan 3", m.badan[1]["messages"][-1]["content"])
         self.assertIn("ANGKA SUDAH DIBERI", m.badan[0]["messages"][-1]["content"])
 
     def test_modal_bahan_dinilai_mengikut_pusingan(self):
         k = kuasa.Kerja(ROWS, {kuasa.Decimal(x) for x in (5, 3, 300, 350)})
-        p = json.loads(k.guna("rancang_tunai", {"harga": 5, "kos_seunit": 3, "unit_sebulan": 300, "modal": 350})[0])["hasil"]["keadaan_biasa"]["pusingan_modal"]
+        p = json.loads(k.guna("kira_untung", {"bulan": 3, "harga": 5, "kos_seunit": 3, "unit_sebulan": 300, "modal": 350})[0])["tunai"]["hasil"]["keadaan_biasa"]["pusingan_modal"]
         self.assertEqual((p["unit_boleh_dibeli_sekali"], p["jualan_sehari"], p["kos_bahan_sehari"], p["cukup_untuk_berapa_hari_jualan"]), (116, "10.0", "30.00", 11))
 
     def test_perubahan_dalam_ringgit(self):
         k = kuasa.Kerja(ROWS, {kuasa.Decimal(x) for x in (8, 5, 200, 1)})
         a = {"harga": 8, "kos_seunit": 5, "unit_sebulan": 200}
-        r = json.loads(k.guna("bagaimana_kalau", dict(a, perubahan=[{"faktor": "harga", "beza": 1}]))[0])
+        r = json.loads(k.guna("kira_untung", dict(a, perubahan=[{"faktor": "harga", "beza": 1}]))[0])["perubahan"]
         self.assertEqual((r["jika_perubahan_ini_berlaku"], r["untung_seunit"], r["jualan_sebulan_supaya_hasil_sama_seperti_sekarang"]), ("UNTUNG RM800.00 sebulan", {"sebelum_rm": "3", "selepas_rm": "4"}, 150))
         self.assertIn("untung kasar", r["nota"])
         for x in ({"faktor": "harga"}, {"faktor": "harga", "beza": 1, "peratus": 1}, {"faktor": "harga", "beza": -20}):
-            self.assertTrue(k.guna("bagaimana_kalau", dict(a, perubahan=[x]))[1], x)
+            self.assertTrue(k.guna("kira_untung", dict(a, perubahan=[x]))[1], x)
 
     def test_perubahan_guna_angka_perbualan(self):
         lama = [{"role": "user", "text": "Burger RM8, kos RM5, 200 biji sebulan"}, {"role": "assistant", "text": "Untung kasar RM600."}]
-        r, m, _ = tanya(balas(teks("Cuba dahulu. Nak saya kira?")), balas(alat("bagaimana_kalau", harga=8, kos_seunit=5, unit_sebulan=200, perubahan=[{"faktor": "harga", "beza": 1}])),
+        r, m, _ = tanya(balas(teks("Cuba dahulu. Nak saya kira?")), balas(alat("kira_untung", harga=8, kos_seunit=5, unit_sebulan=200, perubahan=[{"faktor": "harga", "beza": 1}])),
                         balas(teks("Untung kasar naik daripada RM600 kepada RM800 sebulan.")), soalan="Kalau harga naik RM1, apa jadi?", sejarah=lama)
         self.assertIn("RM800", r["text"])
 
